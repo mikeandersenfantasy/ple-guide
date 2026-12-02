@@ -22,6 +22,16 @@
  * Apps Script edits required — tabs are auto-created on first save.
  *
  * Backwards compatible: requests without "event" default to "wm42".
+ *
+ * Added December 2026 (Royal Rumble scorecards). All optional, older pages keep working:
+ *   • Admin PIN on the server. Set Script Property ADMIN_PIN (Project Settings →
+ *     Script Properties). Once set, results can only be saved with that PIN.
+ *   • Server-side lock. If an event's results JSON has "lockAt", picks saved
+ *     after that time are refused with { status: 'locked' }.
+ *   • Hidden cards. If results JSON has "hidePicks": true, other people's picks
+ *     are not sent to the browser until lockAt has passed. action=mine returns
+ *     your own card when the name and PIN match.
+ *   • action=wiki pulls a Royal Rumble entry and elimination table from Wikipedia.
  */
 
 var DEFAULT_EVENT = 'wm42';
@@ -40,6 +50,18 @@ function doGet(e) {
     return jsonpResponse(result || { status: 'ok' }, callback);
   }
 
+  if (action === 'admin') {
+    return jsonpResponse(adminStatus((e.parameter.pin || '').toString()), callback);
+  }
+
+  if (action === 'mine') {
+    return jsonpResponse(loadMine(event, (e.parameter.name || '').toString(), (e.parameter.pin || '').toString()), callback);
+  }
+
+  if (action === 'wiki') {
+    return jsonpResponse(fetchRumbleFromWikipedia((e.parameter.page || '').toString()), callback);
+  }
+
   if (action === 'verify') {
     var name = (e.parameter.name || '').toString();
     var pin = (e.parameter.pin || '').toString();
@@ -52,8 +74,8 @@ function doGet(e) {
 function doPost(e) {
   var payload = JSON.parse(e.postData.contents);
   if (!payload.event) payload.event = DEFAULT_EVENT;
-  handleSave(payload);
-  return ContentService.createTextOutput(JSON.stringify({ status: 'ok' }))
+  var result = handleSave(payload);
+  return ContentService.createTextOutput(JSON.stringify(result || { status: 'ok' }))
     .setMimeType(ContentService.MimeType.JSON);
 }
 
@@ -62,6 +84,104 @@ function jsonpResponse(obj, callback) {
   var output = callback ? callback + '(' + json + ')' : json;
   return ContentService.createTextOutput(output)
     .setMimeType(callback ? ContentService.MimeType.JAVASCRIPT : ContentService.MimeType.JSON);
+}
+
+// ── ADMIN PIN (kept on the server, never in page source) ─────────────
+function getAdminPin() {
+  return (PropertiesService.getScriptProperties().getProperty('ADMIN_PIN') || '').toString();
+}
+
+function adminStatus(pin) {
+  var real = getAdminPin();
+  if (!real) return { ok: true, configured: false };
+  return { ok: pin === real, configured: true };
+}
+
+// ── EVENT RESULTS BLOB (JSON mode only) ──────────────────────────────
+function readResultsJson(event) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(event + '-results');
+  if (!sheet) return {};
+  var data = sheet.getDataRange().getValues();
+  if (!data.length || data[0][0] !== 'ResultsJSON') return {};
+  try { return data[1] && data[1][0] ? JSON.parse(data[1][0]) : {}; } catch (err) { return {}; }
+}
+
+function isLocked(resultsJson) {
+  if (!resultsJson || !resultsJson.lockAt) return false;
+  var t = new Date(resultsJson.lockAt).getTime();
+  return !isNaN(t) && Date.now() >= t;
+}
+
+function loadMine(event, name, pin) {
+  if (!name || !pin || !verifyPin(event, name, pin)) return { ok: false };
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(event);
+  var data = sheet.getDataRange().getValues();
+  for (var i = 1; i < data.length; i++) {
+    if (data[i][0] && data[i][0].toString().toLowerCase() === name.toLowerCase()) {
+      var blob = {};
+      try { blob = JSON.parse(data[i][2] || '{}'); } catch (err) { blob = {}; }
+      return { ok: true, name: data[i][0], saved: data[i][1], picks: stripInternalKeys(blob) };
+    }
+  }
+  return { ok: false };
+}
+
+// ── WIKIPEDIA: Royal Rumble entry and elimination tables ─────────────
+// Only pages titled "Royal_Rumble_(YYYY)" are allowed, so this cannot be used to fetch anything else.
+function fetchRumbleFromWikipedia(page) {
+  page = page.replace(/ /g, '_');
+  if (!/^Royal_Rumble_\(\d{4}\)$/.test(page)) return { ok: false, error: 'bad-page' };
+  var res = UrlFetchApp.fetch('https://en.wikipedia.org/w/index.php?title=' + encodeURIComponent(page) + '&action=raw', { muteHttpExceptions: true });
+  if (res.getResponseCode() !== 200) return { ok: false, error: 'http-' + res.getResponseCode() };
+  var parsed = parseRumbleWikitext(res.getContentText());
+  parsed.ok = !!(parsed.mens.length || parsed.womens.length);
+  parsed.page = page;
+  return parsed;
+}
+
+function cleanWikiCell(cell) {
+  var s = String(cell || '');
+  s = s.replace(/<!--[\s\S]*?-->/g, '').replace(/<ref[\s\S]*?(<\/ref>|\/>)/g, '');
+  s = s.replace(/\{\{sort\|[^|}]*\|([^}]*)\}\}/gi, '$1').replace(/\{\{efn[\s\S]*?\}\}/gi, '').replace(/\{\{[^}]*\}\}/g, '');
+  s = s.replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1').replace(/'{2,}/g, '').replace(/<[^>]+>/g, '');
+  return s.replace(/^\s*\|+/, '').replace(/\s+/g, ' ').trim();
+}
+
+function parseRumbleWikitext(text) {
+  var out = { mens: [], womens: [] };
+  var re = /={2,4}\s*(Men's|Women's)[^=\n]*entrances and eliminations\s*={2,4}([\s\S]*?)(?=\n={2,4}[^=]|$)/gi;
+  var m;
+  while ((m = re.exec(text)) !== null) {
+    var key = /^women/i.test(m[1]) ? 'womens' : 'mens';
+    var start = m[2].indexOf('{|');
+    var end = m[2].indexOf('\n|}', start);
+    if (start < 0) continue;
+    var table = m[2].slice(start, end < 0 ? m[2].length : end);
+    var rows = table.split(/\n\|-[^\n]*/).slice(1);
+    for (var r = 0; r < rows.length; r++) {
+      var body = rows[r].replace(/\n\s*\|(?!\|)/g, '||').replace(/^[\s|]+/, '');
+      if (/^\s*!/.test(rows[r])) continue;
+      var cells = body.split('||').map(cleanWikiCell);
+      if (cells.length < 7) continue;
+      var draw = parseInt(cells[0], 10);
+      if (isNaN(draw)) continue;
+      var winner = /winner/i.test(cells[4]);
+      var tm = /(\d+):(\d+)(?::(\d+))?/.exec(cells[5]);
+      var secs = tm ? (tm[3] ? (+tm[1]) * 3600 + (+tm[2]) * 60 + (+tm[3]) : (+tm[1]) * 60 + (+tm[2])) : null;
+      out[key].push({
+        draw: draw,
+        name: cells[1],
+        status: cells[2],
+        order: winner ? null : (parseInt(cells[3], 10) || null),
+        by: winner ? [] : cells[4].split(/\s*(?:,|&| and )\s*/).filter(function(x) { return x; }),
+        seconds: secs,
+        elims: parseInt(cells[6], 10) || 0,
+        winner: winner
+      });
+    }
+    out[key].sort(function(a, b) { return a.draw - b.draw; });
+  }
+  return out;
 }
 
 function sanitizeEvent(raw) {
@@ -157,7 +277,13 @@ function loadEvent(event) {
     }
   }
 
-  return { pickers: pickers, results: results, event: event, hasPin: hasPin };
+  var hidden = false;
+  if (results && results.hidePicks && !isLocked(results)) {
+    hidden = true;
+    pickers = pickers.map(function(p) { return { name: p.name, saved: p.saved, picks: {} }; });
+  }
+
+  return { pickers: pickers, results: results, event: event, hasPin: hasPin, picksHidden: hidden, serverTime: new Date().toISOString(), adminPinSet: !!getAdminPin() };
 }
 
 function handleSave(payload) {
@@ -170,6 +296,7 @@ function handleSave(payload) {
     var headers = data[0] || [];
 
     if (jsonMode) {
+      if (isLocked(readResultsJson(event))) return { status: 'locked' };
       if (headers[0] !== 'Name' || headers[1] !== 'Saved' || headers[2] !== 'PicksJSON') {
         sheet.clear();
         sheet.getRange(1, 1, 1, JSON_PICKS_HEADERS.length).setValues([JSON_PICKS_HEADERS]);
@@ -252,6 +379,8 @@ function handleSave(payload) {
   }
 
   if (payload.type === 'results') {
+    var realPin = getAdminPin();
+    if (realPin && (payload.adminPin || '').toString() !== realPin) return { status: 'admin-pin' };
     var ss = SpreadsheetApp.getActiveSpreadsheet();
     var resultsSheet = ss.getSheetByName(event + '-results');
     if (!resultsSheet) {
@@ -264,7 +393,7 @@ function handleSave(payload) {
       resultsSheet.clear();
       resultsSheet.getRange(1, 1).setValue('ResultsJSON');
       resultsSheet.getRange(2, 1).setValue(JSON.stringify(payload.results || {}));
-      return;
+      return { status: 'ok' };
     }
 
     var lastRow = resultsSheet.getLastRow();

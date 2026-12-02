@@ -45,7 +45,19 @@
       pointsPerCorrect: 10,
       status: 'upcoming'
     }
-    // Future events: append here. Reserve { key: 'rr2027', scoringStyle: 'rumble' } when RR has data.
+    ,{
+      key: 'rr2027',
+      name: 'Royal Rumble 2027',
+      shortName: 'Rumble',
+      date: '2027-01-25T19:00:00-05:00', // placeholder until WWE announces; the lock time itself is set on the commissioner screen
+      location: 'TBA',
+      eventUrl: 'events/royal-rumble/rr-2027/',
+      picksUrl: 'events/royal-rumble/rr-2027/#scorecard',
+      format: 'json',
+      scoringStyle: 'rumble', // scored by js/rumble-scoring.js; not in season totals yet
+      status: 'upcoming'
+    }
+    // Future events: append here.
   ];
 
   // Helpers used by the season leaderboard & homepage recap

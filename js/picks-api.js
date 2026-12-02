@@ -91,6 +91,45 @@
           cb(data && !data.error ? data : { pickers: [], results: {}, hasPin: {}, error: data && data.error });
         });
       },
+      // Own card, even while other cards are hidden before the lock. Needs the name's PIN.
+      mine: function(name, pin, cb) {
+        var url = API_URL + '?action=mine&event=' + ev + '&name=' + encodeURIComponent(name) + '&pin=' + encodeURIComponent(pin);
+        jsonpRequest(url, function(data) { cb(data && !data.error ? data : { ok: false, error: data && data.error }); });
+      },
+      // Checks the commissioner PIN against the one stored on the server.
+      admin: function(pin, cb) {
+        var url = API_URL + '?action=admin&pin=' + encodeURIComponent(pin);
+        jsonpRequest(url, function(data) { cb(data && !data.error ? data : { ok: false, error: data && data.error }); });
+      },
+      // Royal Rumble entry and elimination tables from Wikipedia, e.g. page = 'Royal_Rumble_(2027)'.
+      wiki: function(page, cb) {
+        var url = API_URL + '?action=wiki&page=' + encodeURIComponent(page);
+        jsonpRequest(url, function(data) { cb(data && !data.error ? data : { ok: false, error: data && data.error }); }, 20000);
+      },
+      // A full Rumble card (60 names) is too long for a URL, so it goes by POST.
+      // The reply cannot be read from another site: confirm with mine(name, pin).
+      savePicksPost: function(data, cb) {
+        data = data || {};
+        data.type = 'picks'; data.event = eventKey;
+        if (format) data.format = format;
+        try {
+          fetch(API_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) })
+            .then(function() { if (cb) cb({ sent: true }); })
+            .catch(function() { if (cb) cb({ error: 'network' }); });
+        } catch (e) { if (cb) cb({ error: 'network' }); }
+      },
+      // Large results (a full Rumble log) do not fit in a URL, so they go by POST.
+      // The reply cannot be read from another site, so the caller confirms with load().
+      saveResultsPost: function(data, cb) {
+        data = data || {};
+        data.type = 'results'; data.event = eventKey;
+        if (format) data.format = format;
+        try {
+          fetch(API_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) })
+            .then(function() { if (cb) cb({ sent: true }); })
+            .catch(function() { if (cb) cb({ error: 'network' }); });
+        } catch (e) { if (cb) cb({ error: 'network' }); }
+      },
       verifyPin: function(name, pin, cb) {
         var url = API_URL + '?action=verify&event=' + ev + '&name=' + encodeURIComponent(name) + '&pin=' + encodeURIComponent(pin);
         jsonpRequest(url, function(data) {

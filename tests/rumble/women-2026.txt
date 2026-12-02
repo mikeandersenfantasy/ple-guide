@@ -1,0 +1,73 @@
+===Women's Royal Rumble match entrances and eliminations===
+:{{Color box|#FBB|border=black}} – '''[[Raw (WWE brand)|Raw]]'''
+{{Sticky header}}
+{| class="wikitable sortable sticky-header"
+|-
+!Draw
+!Entrant
+!Brand/Status
+!Order
+!Eliminated by
+!Time
+!Elimination(s)
+|- style="background: #BBF ;
+| {{sort|01|1}}||[[Charlotte Flair]]||SmackDown||23||Lash Legend||59:49||2
+|- style="background: #BBF ;
+| {{sort|02|2}}||[[Alexa Bliss]]||SmackDown||5||Charlotte Flair||13:29||0
+|- style="background: #BBF ;
+| {{sort|03|3}}||[[Kiana James]]||SmackDown||9||Raquel Rodriguez||27:30||0
+|- style="background: #BBF ;
+| {{sort|04|4}}||[[Nia Jax]]||SmackDown||4||Charlotte Flair||09:29||0
+|- style="background: #FBB ;
+| {{sort|05|5}}||[[Ivy Nile]]||Raw||3||Jordynne Grace||06:24||0
+|- style="background: #FFB ;
+| {{sort|06|6}}||[[Lola Vice]]||NXT||1||Jordynne Grace||04:32||0
+|- style="background: #BBF ;
+| {{sort|07|7}}||[[Candice LeRae]]||SmackDown||2||Jordynne Grace||02:13||0
+|- style="background: #BBF ;
+| {{sort|08|8}}||[[Jordynne Grace]]||SmackDown||8||Lash Legend||14:47||3
+|- style="background: #FBB ;
+| {{sort|09|9}}||[[Becky Lynch]]||Raw||7||Nattie||07:35||1
+|- style="background: #FFB ;
+| {{sort|10|10}}||[[Sol Ruca]]||NXT||28||Tiffany Stratton||50:47||1
+|- style="background: #FBB ;
+| {{sort|11|11}}||[[Roxanne Perez]]||Raw||12||Rhea Ripley||22:12||0
+|- style="background: #FBB ;
+| {{sort|12|12}}||[[Maxxine Dupri]]||Raw||6||Becky Lynch||02:47||0
+|- style="background: #FBB ;
+| {{sort|13|13}}||[[Natalya Neidhart|Nattie]]||Raw||13||Liv Morgan||23:01||1
+|- style="background: gold ;
+| '''{{sort|14|14}}'''||'''[[Liv Morgan]]'''||'''Raw'''||'''{{sort|30|—}}'''||'''Winner'''||43:50||'''3'''
+|- style="background: #BBF ;
+| {{sort|15|15}}||[[Lash Legend]]||SmackDown||25||Rhea Ripley||38:46||5
+|- style="background: #BBF ;
+| {{sort|16|16}}||[[Zelina Vega|Zelina]]||SmackDown||10||Giulia||10:54||0
+|- style="background: #FBB ;
+| {{sort|17|17}}||[[Raquel Rodriguez (wrestler)|Raquel Rodriguez]]||Raw||27||Liv Morgan||35:29||2
+|- style="background: #BBF ;
+| {{sort|18|18}}||[[Chelsea Green]]||SmackDown||11||Rhea Ripley||08:35||0
+|- style="background: #BBF ;
+| {{sort|19|19}}||[[Giulia (wrestler)|Giulia]]||SmackDown||14||Lyra Valkyria||15:15||1
+|- style="background: #FBB ;
+| {{sort|20|20}}||[[Iyo Sky]]||Raw||24||Lash Legend||27:31||1
+|- style="background: #FBB ;
+| {{sort|21|21}}||[[Asuka (wrestler)|Asuka]]||Raw||15||Kairi Sane||14:36||0
+|- style="background: #FBB ;
+| {{sort|22|22}}||[[Rhea Ripley]]||Raw||26||Raquel Rodriguez||25:40||3
+|- style="background: #FBB ;
+| {{sort|23|23}}||[[Bayley (wrestler)|Bayley]]||Raw||18||Nikki Bella||16:22||0
+|- style="background: #FFB ;
+| {{sort|24|24}}||[[Jacy Jayne]]||NXT||20||Sol Ruca||16:11||1
+|- style="background: #FBB ;
+| {{sort|25|25}}||[[Nikki Bella]]||Raw (HOF)||21||Lash Legend||14:02||1
+|- style="background: #FBB ;
+| {{sort|26|26}}||[[Lyra Valkyria]]||Raw||17||Brie Bella||10:44||1
+|- style="background: #FFB ;
+| {{sort|27|27}}||[[Kelani Jordan]]||NXT||19||Jacy Jayne||09:22||0
+|- style="background: #FBB ;
+| {{sort|28|28}}||[[Kairi Sane]]||Raw||16||Iyo Sky||01:36||1
+|- style="background: beige ;
+| {{sort|29|29}}||[[Brie Bella]]||HOF||22||Lash Legend||06:50||1
+|- style="background: #BBF ;
+| {{sort|30|30}}||[[Tiffany Stratton]]||SmackDown||29||Liv Morgan||12:48||1
+|}

@@ -3,8 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Royal Rumble 2027 - WWE PLE Guide</title>
+<title>Royal Rumble 2027 Scorecard - WWE PLE Guide</title>
+<meta name="description" content="Fill in your Royal Rumble scorecard: entry order, surprise entrants and bonus picks for the men's and women's matches, scored live.">
 <link rel="stylesheet" href="../../../css/styles.css">
+<link rel="stylesheet" href="../../../css/rumble.css">
 </head>
 <body>
 
@@ -39,7 +41,7 @@
     <div class="event-meta" id="event-meta-line">
       <span class="event-date">January 2027</span>
       <span class="event-sep">·</span>
-      <span class="event-location">Date TBA</span>
+      <span class="event-location">Ultimate Rumble Scorecard</span>
     </div>
   </div>
 </section>
@@ -47,219 +49,78 @@
 <!-- COUNTDOWN OR DATE TBA -->
 <section class="section" style="padding: 1.5rem 0 1rem">
   <div class="inner">
-    <div class="countdown" id="countdown" style="display:none">
-      <div class="countdown-item"><span class="num" id="cd-days">--</span><span class="unit">Days</span></div>
-      <div class="countdown-item"><span class="num" id="cd-hours">--</span><span class="unit">Hours</span></div>
-      <div class="countdown-item"><span class="num" id="cd-mins">--</span><span class="unit">Mins</span></div>
-      <div class="countdown-item"><span class="num" id="cd-secs">--</span><span class="unit">Secs</span></div>
+    <div class="countdown" id="rc-countdown" style="display:none">
+      <div class="countdown-item"><span class="num" id="rc-cd-days">--</span><span class="unit">Days</span></div>
+      <div class="countdown-item"><span class="num" id="rc-cd-hours">--</span><span class="unit">Hours</span></div>
+      <div class="countdown-item"><span class="num" id="rc-cd-mins">--</span><span class="unit">Mins</span></div>
+      <div class="countdown-item"><span class="num" id="rc-cd-secs">--</span><span class="unit">Secs</span></div>
     </div>
-    <div id="date-tba-banner" class="event-status-live" style="font-size:1.1rem;color:rgba(212,168,60,0.7)">DATE TO BE ANNOUNCED</div>
+    <div id="rc-date-banner" class="event-status-live" style="font-size:1.1rem;color:rgba(212,168,60,0.7)">DATE TO BE ANNOUNCED</div>
   </div>
 </section>
 
 <section class="section" style="padding-top:1rem">
   <div class="inner">
 
-    <!-- TABS -->
-    <div class="rr-tabs">
-      <button class="rr-tab active" data-panel="howitworks">How It Works</button>
-      <button class="rr-tab" data-panel="picks">Make Your Picks</button>
-      <button class="rr-tab" data-panel="leaderboard">Leaderboard</button>
+    <div class="rr-tabs" role="tablist">
+      <button class="rr-tab active" data-panel="scorecard" role="tab">My Scorecard</button>
+      <button class="rr-tab" data-panel="leaderboard" role="tab">Leaderboard</button>
+      <button class="rr-tab" data-panel="howitworks" role="tab">How It Works</button>
     </div>
 
-    <!-- HOW IT WORKS PANEL -->
-    <div class="rr-panel active" id="panel-howitworks">
-      <div class="howit-grid">
+    <!-- SCORECARD -->
+    <div class="rr-panel active" id="panel-scorecard">
+      <div id="rc-card"></div>
+    </div>
 
+    <!-- LEADERBOARD + COMMISSIONER -->
+    <div class="rr-panel" id="panel-leaderboard">
+      <div class="rc-card"><h3>Leaderboard</h3><div id="rc-board"></div></div>
+      <div id="rc-admin"></div>
+    </div>
+
+    <!-- HOW IT WORKS -->
+    <div class="rr-panel" id="panel-howitworks">
+      <div class="howit-grid">
         <div class="howit-card">
-          <h3>Entrant Position Picks</h3>
-          <p>You predict which wrestler enters at each numbered spot (1 through 30) for both the Men's Rumble and Women's Rumble &mdash; 60 total picks.</p>
+          <h3>Entry Order</h3>
+          <p>Place 30 names in the order you think they enter, for the men's match and the women's match. Every announced entrant has to go on your card, each name once. Fill the rest with your surprise picks.</p>
           <table class="howit-table">
             <thead><tr><th>Result</th><th>Points</th></tr></thead>
             <tbody>
-              <tr><td>Correct wrestler, correct entry number</td><td>10 pts</td></tr>
-              <tr><td>Correct wrestler, wrong entry number</td><td>5 pts</td></tr>
-              <tr><td>Guaranteed/announced entrant picked (wrong spot)</td><td>2 pts</td></tr>
-              <tr><td>Wrong wrestler or unannounced surprise miss</td><td>0 pts</td></tr>
+              <tr><td>Direct hit: right wrestler, right entry number</td><td>10 pts</td></tr>
+              <tr><td>Surprise entrant: unannounced wrestler shows up, wrong number</td><td>5 pts</td></tr>
+              <tr><td>Guaranteed entrant: announced wrestler shows up, wrong number</td><td>2 pts</td></tr>
+              <tr><td>Close call: wrong number but within 2 spots</td><td>+3 pts</td></tr>
+              <tr><td>Wrestler is not in the match</td><td>0 pts</td></tr>
             </tbody>
           </table>
-          <div class="howit-callout">
-            If you correctly guess a guaranteed entrant's exact spot, you get 10 pts (the higher score applies &mdash; the 2pts bonus does not stack on top).
-          </div>
         </div>
-
         <div class="howit-card">
-          <h3>Superlative Questions</h3>
-          <p>Scored separately for Men's and Women's matches.</p>
+          <h3>Bonus Picks</h3>
           <table class="howit-table">
-            <thead><tr><th>Question</th><th>Points</th></tr></thead>
+            <thead><tr><th>Pick</th><th>Points</th></tr></thead>
             <tbody>
               <tr><td>Winner</td><td>20 pts</td></tr>
-              <tr><td>Runner-Up</td><td>10 pts</td></tr>
-              <tr><td>Final Four (2 picks)</td><td>5 pts each</td></tr>
-              <tr><td>Most Eliminations</td><td>10 pts</td></tr>
-              <tr><td>Longest Time in ring</td><td>10 pts</td></tr>
-              <tr><td>Shortest Time in ring</td><td>10 pts</td></tr>
+              <tr><td>Runner up (last one eliminated)</td><td>10 pts</td></tr>
+              <tr><td>Final four (2 picks)</td><td>5 pts each</td></tr>
+              <tr><td>Most eliminations</td><td>10 pts</td></tr>
+              <tr><td>Iron Man (longest time in the match)</td><td>10 pts</td></tr>
+              <tr><td>Santino (shortest time in the match)</td><td>10 pts</td></tr>
+              <tr><td>First one out</td><td>10 pts</td></tr>
             </tbody>
           </table>
-        </div>
-
-        <div class="howit-card">
-          <h3>Bonus &mdash; Top 4 Compilation</h3>
-          <p>Your "Top 4" is automatically built from your Winner + Runner-Up + both Final Four picks.</p>
           <div class="howit-callout">
-            If your <strong>Winner</strong> pick ends up in the actual Final Four (but didn't win): <strong>+5 pts bonus</strong>.<br>
-            If your <strong>Runner-Up</strong> pick ends up in the actual Final Four (but didn't win): <strong>+5 pts bonus</strong>.
+            If your Winner or Runner up pick reaches the final four but misses, it still earns 5 pts. Ties for a record all count.
           </div>
         </div>
-
         <div class="howit-card">
-          <h3>Max Possible Score</h3>
-          <p>Theoretical maximum: <strong style="color:#D4A83C">~400 points</strong> across both Rumbles combined.</p>
-          <p style="margin:0">A great score is anything over <strong style="color:#D4A83C">150 points</strong>!</p>
+          <h3>The Rules</h3>
+          <p>Cards lock when the first entrant's music hits. You can change your card as often as you like before then with your name and PIN.</p>
+          <p>A surprise entrant is anyone who was not on the announced list when cards locked.</p>
+          <p>Everyone's picks stay hidden until the lock. After that the leaderboard updates live as entrants and eliminations are logged.</p>
+          <p style="margin:0">Ties on points go to whoever guessed closest to the real match lengths.</p>
         </div>
-
-      </div>
-    </div>
-
-    <!-- MAKE YOUR PICKS PANEL -->
-    <div class="rr-panel" id="panel-picks">
-
-      <div id="picks-lock-banner" class="picks-lock-banner" hidden></div>
-
-      <div id="picks-form-container">
-
-        <!-- Name entry -->
-        <div class="picker-name-section">
-          <label class="picker-label" for="picker-name">Your Name</label>
-          <input type="text" id="picker-name" class="picker-input" placeholder="Enter your name..." maxlength="30" autocomplete="off">
-          <div class="picker-name-error" id="name-error" hidden>Please enter your name before saving picks.</div>
-          <div class="picker-name-taken" id="name-taken" hidden>That name is already taken! Choose a different name or ask the admin to remove the existing entry.</div>
-        </div>
-
-        <!-- Match toggle -->
-        <div class="match-toggle">
-          <button class="match-toggle-btn active" data-match="mens" type="button">Men's Royal Rumble</button>
-          <button class="match-toggle-btn" data-match="womens" type="button">Women's Royal Rumble</button>
-        </div>
-        <div class="match-progress">
-          <span id="mens-progress">Men's: 0/30 filled</span>
-          <span class="progress-sep">·</span>
-          <span id="womens-progress">Women's: 0/30 filled</span>
-        </div>
-
-        <!-- Datalists for autocomplete -->
-        <datalist id="guaranteed-mens"></datalist>
-        <datalist id="guaranteed-womens"></datalist>
-
-        <!-- Confirmed entrants reference -->
-        <div class="guaranteed-section" id="guaranteed-section">
-          <div class="guaranteed-header">
-            <span class="guaranteed-title">&#9989; Confirmed Entrants</span>
-            <span class="guaranteed-count" id="guaranteed-count">0 announced</span>
-          </div>
-          <div class="guaranteed-list" id="guaranteed-list"></div>
-          <p class="guaranteed-note">
-            These wrestlers have been officially announced by WWE.
-            Updated as announcements are made.
-          </p>
-        </div>
-
-        <!-- MEN'S MATCH GROUP -->
-        <div class="match-group" data-match="mens">
-          <div class="entry-slots-container" id="mens-slots-container"></div>
-
-          <div class="superlatives-section">
-            <h3 class="superlatives-title">Superlatives &mdash; Men's Rumble</h3>
-
-            <div class="superlative-row">
-              <label class="sup-label">&#127942; Winner <span class="sup-pts">+20 pts</span></label>
-              <input type="text" class="sup-input" id="mens-winner" placeholder="Who wins?" list="guaranteed-mens" autocomplete="off">
-            </div>
-            <div class="superlative-row">
-              <label class="sup-label">&#129352; Runner-Up <span class="sup-pts">+10 pts</span></label>
-              <input type="text" class="sup-input" id="mens-runnerup" placeholder="Last eliminated?" list="guaranteed-mens" autocomplete="off">
-            </div>
-            <div class="superlative-row">
-              <label class="sup-label">&#128293; Final Four &mdash; Pick 1 <span class="sup-pts">+5 pts</span></label>
-              <input type="text" class="sup-input" id="mens-final4-1" placeholder="Final Four pick..." list="guaranteed-mens" autocomplete="off">
-            </div>
-            <div class="superlative-row">
-              <label class="sup-label">&#128293; Final Four &mdash; Pick 2 <span class="sup-pts">+5 pts</span></label>
-              <input type="text" class="sup-input" id="mens-final4-2" placeholder="Final Four pick..." list="guaranteed-mens" autocomplete="off">
-            </div>
-            <div class="superlative-row">
-              <label class="sup-label">&#128165; Most Eliminations <span class="sup-pts">+10 pts</span></label>
-              <input type="text" class="sup-input" id="mens-eliminations" placeholder="Most eliminations?" list="guaranteed-mens" autocomplete="off">
-            </div>
-            <div class="superlative-row">
-              <label class="sup-label">&#9201; Longest Time <span class="sup-pts">+10 pts</span></label>
-              <input type="text" class="sup-input" id="mens-longest" placeholder="In ring the longest?" list="guaranteed-mens" autocomplete="off">
-            </div>
-            <div class="superlative-row">
-              <label class="sup-label">&#9889; Shortest Time <span class="sup-pts">+10 pts</span></label>
-              <input type="text" class="sup-input" id="mens-shortest" placeholder="Fastest elimination?" list="guaranteed-mens" autocomplete="off">
-            </div>
-          </div>
-        </div>
-
-        <!-- WOMEN'S MATCH GROUP -->
-        <div class="match-group" data-match="womens" hidden>
-          <div class="entry-slots-container" id="womens-slots-container"></div>
-
-          <div class="superlatives-section">
-            <h3 class="superlatives-title">Superlatives &mdash; Women's Rumble</h3>
-
-            <div class="superlative-row">
-              <label class="sup-label">&#127942; Winner <span class="sup-pts">+20 pts</span></label>
-              <input type="text" class="sup-input" id="womens-winner" placeholder="Who wins?" list="guaranteed-womens" autocomplete="off">
-            </div>
-            <div class="superlative-row">
-              <label class="sup-label">&#129352; Runner-Up <span class="sup-pts">+10 pts</span></label>
-              <input type="text" class="sup-input" id="womens-runnerup" placeholder="Last eliminated?" list="guaranteed-womens" autocomplete="off">
-            </div>
-            <div class="superlative-row">
-              <label class="sup-label">&#128293; Final Four &mdash; Pick 1 <span class="sup-pts">+5 pts</span></label>
-              <input type="text" class="sup-input" id="womens-final4-1" placeholder="Final Four pick..." list="guaranteed-womens" autocomplete="off">
-            </div>
-            <div class="superlative-row">
-              <label class="sup-label">&#128293; Final Four &mdash; Pick 2 <span class="sup-pts">+5 pts</span></label>
-              <input type="text" class="sup-input" id="womens-final4-2" placeholder="Final Four pick..." list="guaranteed-womens" autocomplete="off">
-            </div>
-            <div class="superlative-row">
-              <label class="sup-label">&#128165; Most Eliminations <span class="sup-pts">+10 pts</span></label>
-              <input type="text" class="sup-input" id="womens-eliminations" placeholder="Most eliminations?" list="guaranteed-womens" autocomplete="off">
-            </div>
-            <div class="superlative-row">
-              <label class="sup-label">&#9201; Longest Time <span class="sup-pts">+10 pts</span></label>
-              <input type="text" class="sup-input" id="womens-longest" placeholder="In ring the longest?" list="guaranteed-womens" autocomplete="off">
-            </div>
-            <div class="superlative-row">
-              <label class="sup-label">&#9889; Shortest Time <span class="sup-pts">+10 pts</span></label>
-              <input type="text" class="sup-input" id="womens-shortest" placeholder="Fastest elimination?" list="guaranteed-womens" autocomplete="off">
-            </div>
-          </div>
-        </div>
-
-        <!-- Save button -->
-        <div class="save-picks-section">
-          <div class="save-summary" id="save-summary"></div>
-          <button class="btn btn-gold save-picks-btn" id="save-picks-btn" type="button">Lock In My Picks &#128274;</button>
-          <div class="save-confirmation" id="save-confirmation" hidden>
-            &#9989; Picks saved! Good luck, <span id="saved-name"></span>!
-          </div>
-          <div class="save-error" id="save-error" hidden></div>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- LEADERBOARD PANEL -->
-    <div class="rr-panel" id="panel-leaderboard">
-      <div id="leaderboard-container"></div>
-      <div class="admin-section">
-        <button class="admin-toggle-btn" id="admin-toggle" type="button">&#9881; Enter Results (Admin)</button>
-        <div class="admin-panel" id="admin-panel" hidden></div>
       </div>
     </div>
 
@@ -268,561 +129,46 @@
 
 <!-- FOOTER -->
 <footer class="footer">
-  <p>Made with <span class="heart">&#10084;</span> for the family &bull; WWE PLE Guide &bull; Last updated April 2026</p>
-  <p>Data sourced from <a href="https://www.wwe.com" target="_blank" rel="noopener">WWE.com</a> and wrestling news outlets.</p>
+  <p>Made with <span class="heart">&#10084;</span> for the family &bull; WWE PLE Guide</p>
+  <p>Unofficial fan project. Not affiliated with WWE. Free to play, no prizes.</p>
 </footer>
 
 <button class="scroll-top" id="scrollTop">&#8593;</button>
+<script>
+// One place to change for next year's Rumble.
+window.RUMBLE_EVENT = {
+  eventKey: 'rr2027',
+  name: 'Royal Rumble 2027',
+  wikiPage: 'Royal_Rumble_(2027)',
+  resultsUrl: '../../../data/rr-2027/results.json',
+  size: 30,
+  // Type-ahead suggestions for write-ins (last year's fields). Announced names are managed on the commissioner screen, not here.
+  suggest: {
+    mens: ['Oba Femi','Bron Breakker','Solo Sikoa','Rey Mysterio','Rusev','Matt Cardona','Damian Priest',"Je'Von Evans",'Trick Williams','Cody Rhodes','El Grande Americano','Royce Keys','Austin Theory','Bronson Reed','Ilja Dragunov','Dragon Lee','Logan Paul','LA Knight','Brock Lesnar','The Miz','Rey Fenix','Jey Uso','Roman Reigns','Jacob Fatu','Penta','Randy Orton','Gunther','Seth Rollins','CM Punk','Drew McIntyre','Sami Zayn','Jimmy Uso','Finn Balor','Dominik Mysterio','Carmelo Hayes','Kevin Owens','Sheamus','Chad Gable','Aleister Black','Grayson Waller','Otis','Shinsuke Nakamura'],
+    womens: ['Charlotte Flair','Alexa Bliss','Kiana James','Nia Jax','Ivy Nile','Lola Vice','Candice LeRae','Jordynne Grace','Becky Lynch','Sol Ruca','Roxanne Perez','Maxxine Dupri','Natalya','Liv Morgan','Lash Legend','Zelina Vega','Raquel Rodriguez','Chelsea Green','Giulia','Iyo Sky','Asuka','Rhea Ripley','Bayley','Jacy Jayne','Nikki Bella','Lyra Valkyria','Kelani Jordan','Kairi Sane','Brie Bella','Tiffany Stratton','Bianca Belair','Jade Cargill','Naomi','AJ Lee','Stephanie Vaquer','Michin','Piper Niven','Trish Stratus','Paige','Blake Monroe','Jaida Parker','Zoey Stark']
+  }
+};
+</script>
 <script src="../../../js/picks-api.js"></script>
 <script src="../../../js/main.js"></script>
+<script src="../../../js/rumble-scoring.js"></script>
+<script src="../../../js/rumble-card.js"></script>
 <script>
-(function() {
-
-  // ── CONFIG ─────────────────────────────────────────────────────
-  var RR2027_CONFIG = {
-    name: 'Royal Rumble 2027',
-    date: '2027-01-25T19:00:00-05:00',  // placeholder — update when WWE announces
-    location: 'TBA',
-    venue: 'TBA',
-    picksOpenDate: '2027-01-23T00:00:00-05:00',  // opens 2 days before
-    storagePrefix: 'rr2027',
-    eventKey: 'rr2027',
-    maxEntrants: 30
-  };
-  var picksApi = createPicksApi(RR2027_CONFIG.eventKey);
-
-  // ── GUARANTEED ENTRANTS ─────────────────────────────────────────
-  // Empty for now — fill in as WWE announces participants
-  // Format: { id: 'cody-rhodes', name: 'Cody Rhodes', gender: 'mens' }
-  var RR2027_GUARANTEED = [];
-
-  // ── EVENT META ──────────────────────────────────────────────────
-  var officialDateAnnounced = false; // flip to true once WWE announces; placeholder date used otherwise
-  var now = new Date();
-  var picksOpen = new Date(RR2027_CONFIG.picksOpenDate);
-  var showTime = new Date(RR2027_CONFIG.date);
-  var picksIsLocked = officialDateAnnounced && now >= showTime;
-  var picksNotOpenYet = officialDateAnnounced && now < picksOpen;
-
-  // ── COUNTDOWN ───────────────────────────────────────────────────
-  function initCountdown() {
-    if (!officialDateAnnounced) return;
-    var banner = document.getElementById('date-tba-banner');
-    var cd = document.getElementById('countdown');
-    if (banner) banner.style.display = 'none';
-    if (cd) cd.style.display = '';
-    var els = {
-      days: document.getElementById('cd-days'),
-      hours: document.getElementById('cd-hours'),
-      mins: document.getElementById('cd-mins'),
-      secs: document.getElementById('cd-secs')
-    };
-    var target = showTime.getTime();
-    function tick() {
-      var diff = target - Date.now();
-      if (diff <= 0) {
-        if (cd) cd.outerHTML = '<div class="event-status-live">THE EVENT HAS CONCLUDED</div>';
-        return;
-      }
-      els.days.textContent = Math.floor(diff / 86400000);
-      els.hours.textContent = Math.floor((diff % 86400000) / 3600000);
-      els.mins.textContent = Math.floor((diff % 3600000) / 60000);
-      els.secs.textContent = Math.floor((diff % 60000) / 1000);
-    }
-    tick();
-    setInterval(tick, 1000);
+(function () {
+  var tabs = document.querySelectorAll('.rr-tab');
+  function show(name) {
+    tabs.forEach(function (t) { var on = t.dataset.panel === name; t.classList.toggle('active', on); t.setAttribute('aria-selected', on); });
+    document.querySelectorAll('.rr-panel').forEach(function (p) { p.classList.toggle('active', p.id === 'panel-' + name); });
+    if (name === 'leaderboard' && window.RumbleCard && window.RumbleCard.state.loaded) window.RumbleCard.reload();
   }
-  initCountdown();
-
-  // ── TABS ────────────────────────────────────────────────────────
-  document.querySelectorAll('.rr-tab').forEach(function(tab) {
-    tab.addEventListener('click', function() {
-      document.querySelectorAll('.rr-tab').forEach(function(t) { t.classList.remove('active'); });
-      document.querySelectorAll('.rr-panel').forEach(function(p) { p.classList.remove('active'); });
-      tab.classList.add('active');
-      var panel = document.getElementById('panel-' + tab.dataset.panel);
-      if (panel) panel.classList.add('active');
-      if (tab.dataset.panel === 'leaderboard') loadLeaderboard();
-    });
-  });
-
-  // ── DATALISTS FROM RR2027_GUARANTEED ────────────────────────────
-  function populateDatalists() {
-    var mensDL = document.getElementById('guaranteed-mens');
-    var womensDL = document.getElementById('guaranteed-womens');
-    if (!mensDL || !womensDL) return;
-    RR2027_GUARANTEED.forEach(function(g) {
-      var opt = document.createElement('option');
-      opt.value = g.name;
-      if (g.gender === 'mens') mensDL.appendChild(opt);
-      else if (g.gender === 'womens') womensDL.appendChild(opt);
-    });
+  tabs.forEach(function (t) { t.addEventListener('click', function () { show(t.dataset.panel); history.replaceState(null, '', '#' + t.dataset.panel); }); });
+  function fromHash() {
+    var want = (location.hash || '').slice(1);
+    if (want === 'picks') want = 'scorecard';
+    if (document.getElementById('panel-' + want)) show(want);
   }
-  populateDatalists();
-
-  // ── BUILD ENTRY SLOTS ───────────────────────────────────────────
-  function buildSlots(gender) {
-    var container = document.getElementById(gender + '-slots-container');
-    if (!container) return;
-    var html = '';
-    for (var i = 1; i <= 30; i++) {
-      html += '<div class="entry-slot" data-number="' + i + '" data-match="' + gender + '">';
-      html += '<span class="slot-number">' + i + '</span>';
-      html += '<input type="text" class="slot-input" placeholder="Wrestler name..." list="guaranteed-' + gender + '" autocomplete="off" maxlength="40">';
-      html += '</div>';
-    }
-    container.innerHTML = html;
-  }
-  buildSlots('mens');
-  buildSlots('womens');
-
-  // ── MATCH TOGGLE ────────────────────────────────────────────────
-  document.querySelectorAll('.match-toggle-btn').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      var target = btn.dataset.match;
-      document.querySelectorAll('.match-toggle-btn').forEach(function(b) { b.classList.remove('active'); });
-      btn.classList.add('active');
-      document.querySelectorAll('.match-group').forEach(function(g) {
-        g.hidden = g.dataset.match !== target;
-      });
-      renderGuaranteed(target);
-    });
-  });
-
-  // ── GUARANTEED ENTRANTS DISPLAY ─────────────────────────────────
-  function renderGuaranteed(gender) {
-    var list = document.getElementById('guaranteed-list');
-    var count = document.getElementById('guaranteed-count');
-    if (!list || !count) return;
-    var filtered = RR2027_GUARANTEED.filter(function(g) { return g.gender === gender; });
-    count.textContent = filtered.length + ' announced';
-    if (filtered.length === 0) {
-      list.innerHTML = '<span class="guaranteed-empty">No entrants announced yet for this match. Check back as WWE makes announcements.</span>';
-      return;
-    }
-    list.innerHTML = filtered.map(function(g) {
-      return '<span class="guaranteed-pill">' + g.name + '</span>';
-    }).join('');
-  }
-  renderGuaranteed('mens');
-
-  // ── PROGRESS COUNTERS + FILLED CLASS ────────────────────────────
-  function updateProgress() {
-    ['mens', 'womens'].forEach(function(gender) {
-      var slots = document.querySelectorAll('.entry-slot[data-match="' + gender + '"]');
-      var filled = 0;
-      slots.forEach(function(slot) {
-        var input = slot.querySelector('.slot-input');
-        if (input && input.value.trim().length > 0) {
-          filled++;
-          slot.classList.add('filled');
-        } else {
-          slot.classList.remove('filled');
-        }
-      });
-      var label = gender === 'mens' ? "Men's" : "Women's";
-      var el = document.getElementById(gender + '-progress');
-      if (el) el.textContent = label + ': ' + filled + '/30 filled';
-    });
-    updateSaveSummary();
-  }
-
-  function updateSaveSummary() {
-    var mensFilled = countFilled('mens');
-    var womensFilled = countFilled('womens');
-    var supsFilled = countSuperlativesFilled();
-    var summary = document.getElementById('save-summary');
-    if (summary) summary.innerHTML = "Men's: " + mensFilled + '/30 &middot; Women\'s: ' + womensFilled + '/30 &middot; Superlatives: ' + supsFilled + '/14';
-  }
-
-  function countFilled(gender) {
-    var n = 0;
-    document.querySelectorAll('.entry-slot[data-match="' + gender + '"] .slot-input').forEach(function(i) {
-      if (i.value.trim()) n++;
-    });
-    return n;
-  }
-
-  function countSuperlativesFilled() {
-    var ids = [
-      'mens-winner','mens-runnerup','mens-final4-1','mens-final4-2','mens-eliminations','mens-longest','mens-shortest',
-      'womens-winner','womens-runnerup','womens-final4-1','womens-final4-2','womens-eliminations','womens-longest','womens-shortest'
-    ];
-    var n = 0;
-    ids.forEach(function(id) {
-      var el = document.getElementById(id);
-      if (el && el.value.trim()) n++;
-    });
-    return n;
-  }
-
-  // Wire input events to update progress
-  document.addEventListener('input', function(e) {
-    if (e.target.classList.contains('slot-input') || e.target.classList.contains('sup-input')) {
-      updateProgress();
-    }
-  });
-  updateProgress();
-
-  // ── PICKS LOCK STATE ────────────────────────────────────────────
-  function renderPicksLockState() {
-    var formContainer = document.getElementById('picks-form-container');
-    var lockBanner = document.getElementById('picks-lock-banner');
-    if (!formContainer || !lockBanner) return;
-    if (picksIsLocked) {
-      lockBanner.innerHTML = '&#128274; Picks are locked &mdash; the Royal Rumble has started!';
-      lockBanner.hidden = false;
-      formContainer.hidden = true;
-    } else if (picksNotOpenYet) {
-      var daysUntil = Math.ceil((picksOpen - now) / (1000 * 60 * 60 * 24));
-      lockBanner.innerHTML = '&#8987; Picks open ' + daysUntil + ' days before the show.';
-      lockBanner.hidden = false;
-      var btn = document.getElementById('save-picks-btn');
-      if (btn) btn.disabled = true;
-    }
-  }
-  renderPicksLockState();
-
-  // ── SAVE PICKS ──────────────────────────────────────────────────
-  function savePicks() {
-    document.getElementById('name-error').hidden = true;
-    document.getElementById('name-taken').hidden = true;
-    document.getElementById('save-error').hidden = true;
-    document.getElementById('save-confirmation').hidden = true;
-
-    var name = document.getElementById('picker-name').value.trim();
-
-    if (!name || name.length < 2) {
-      document.getElementById('name-error').hidden = false;
-      document.getElementById('picker-name').focus();
-      return;
-    }
-
-    var storageKey = RR2027_CONFIG.storagePrefix + '-picks-' + name.toLowerCase();
-    var existing = null;
-    try { existing = localStorage.getItem(storageKey); } catch(e) {}
-    if (existing) {
-      document.getElementById('name-taken').hidden = false;
-      return;
-    }
-
-    var mensEntrants = [];
-    var womensEntrants = [];
-    for (var i = 1; i <= 30; i++) {
-      var ms = document.querySelector('[data-number="' + i + '"][data-match="mens"] .slot-input');
-      var ws = document.querySelector('[data-number="' + i + '"][data-match="womens"] .slot-input');
-      mensEntrants.push(ms ? ms.value.trim() : '');
-      womensEntrants.push(ws ? ws.value.trim() : '');
-    }
-
-    function valOf(id) { var e = document.getElementById(id); return e ? e.value.trim() : ''; }
-
-    var picksData = {
-      name: name,
-      savedAt: new Date().toISOString(),
-      mens: {
-        entrants: mensEntrants,
-        winner: valOf('mens-winner'),
-        runnerUp: valOf('mens-runnerup'),
-        final4: [valOf('mens-final4-1'), valOf('mens-final4-2')],
-        mostEliminations: valOf('mens-eliminations'),
-        longestTime: valOf('mens-longest'),
-        shortestTime: valOf('mens-shortest')
-      },
-      womens: {
-        entrants: womensEntrants,
-        winner: valOf('womens-winner'),
-        runnerUp: valOf('womens-runnerup'),
-        final4: [valOf('womens-final4-1'), valOf('womens-final4-2')],
-        mostEliminations: valOf('womens-eliminations'),
-        longestTime: valOf('womens-longest'),
-        shortestTime: valOf('womens-shortest')
-      }
-    };
-
-    try {
-      localStorage.setItem(storageKey, JSON.stringify(picksData));
-      var allNames = [];
-      try { allNames = JSON.parse(localStorage.getItem(RR2027_CONFIG.storagePrefix + '-names') || '[]'); } catch(e) {}
-      if (allNames.indexOf(name.toLowerCase()) === -1) {
-        allNames.push(name.toLowerCase());
-        localStorage.setItem(RR2027_CONFIG.storagePrefix + '-names', JSON.stringify(allNames));
-      }
-      var btn = document.getElementById('save-picks-btn');
-      btn.disabled = true;
-      btn.innerHTML = 'Saving...';
-      picksApi.savePicks({ name: name, saved: picksData.savedAt, picks: { mens: picksData.mens, womens: picksData.womens } }, function() {
-        document.getElementById('save-confirmation').hidden = false;
-        document.getElementById('saved-name').textContent = name;
-        btn.innerHTML = '&#9989; Picks Saved';
-      });
-    } catch(err) {
-      var errEl = document.getElementById('save-error');
-      errEl.hidden = false;
-      errEl.textContent = 'Error saving picks. Please try again.';
-    }
-  }
-  document.getElementById('save-picks-btn').addEventListener('click', savePicks);
-
-  // ── SCORING ENGINE ──────────────────────────────────────────────
-  function normalizeName(name) {
-    return (name || '').toLowerCase().trim()
-      .replace(/[^a-z0-9\s]/g, '')
-      .replace(/\s+/g, ' ');
-  }
-
-  function isGuaranteed(name, gender) {
-    var n = normalizeName(name);
-    return RR2027_GUARANTEED.some(function(g) {
-      return g.gender === gender && normalizeName(g.name) === n;
-    });
-  }
-
-  function calculateScore(picks, results) {
-    var mensScore = 0;
-    var womensScore = 0;
-
-    ['mens', 'womens'].forEach(function(gender) {
-      var p = picks[gender];
-      var r = results[gender];
-      if (!p || !r) return;
-      var score = 0;
-
-      // ── ENTRANT POSITION SCORING ──
-      var actualEntrantMap = {};
-      r.entrants.forEach(function(name, idx) {
-        if (name) actualEntrantMap[normalizeName(name)] = idx + 1;
-      });
-
-      p.entrants.forEach(function(pickedName, idx) {
-        if (!pickedName) return;
-        var pickedNorm = normalizeName(pickedName);
-        var pickedNumber = idx + 1;
-        var actualNumber = actualEntrantMap[pickedNorm];
-        var wasInMatch = actualNumber !== undefined;
-        var guaranteed = isGuaranteed(pickedName, gender);
-
-        if (wasInMatch && actualNumber === pickedNumber) {
-          score += 10;
-        } else if (wasInMatch) {
-          score += 5;
-        } else if (guaranteed) {
-          score += 2;
-        }
-      });
-
-      // ── SUPERLATIVE SCORING ──
-      if (p.winner && normalizeName(p.winner) === normalizeName(r.winner)) score += 20;
-      if (p.runnerUp && normalizeName(p.runnerUp) === normalizeName(r.runnerUp)) score += 10;
-
-      var actualFinal4 = (r.final4 || []).map(normalizeName);
-      var allActualFinal4 = actualFinal4.concat([normalizeName(r.winner), normalizeName(r.runnerUp)]).filter(Boolean);
-
-      (p.final4 || []).forEach(function(pick) {
-        if (pick && allActualFinal4.indexOf(normalizeName(pick)) !== -1) score += 5;
-      });
-
-      if (p.mostEliminations && normalizeName(p.mostEliminations) === normalizeName(r.mostEliminations)) score += 10;
-      if (p.longestTime && normalizeName(p.longestTime) === normalizeName(r.longestTime)) score += 10;
-      if (p.shortestTime && normalizeName(p.shortestTime) === normalizeName(r.shortestTime)) score += 10;
-
-      // ── TOP 4 COMPILATION BONUS ──
-      var winnerNorm = normalizeName(p.winner);
-      if (winnerNorm && winnerNorm !== normalizeName(r.winner)) {
-        if (allActualFinal4.indexOf(winnerNorm) !== -1) score += 5;
-      }
-      var ruNorm = normalizeName(p.runnerUp);
-      if (ruNorm && ruNorm !== normalizeName(r.winner) && ruNorm !== normalizeName(r.runnerUp)) {
-        if (allActualFinal4.indexOf(ruNorm) !== -1) score += 5;
-      }
-
-      if (gender === 'mens') mensScore = score;
-      else womensScore = score;
-    });
-
-    return { mens: mensScore, womens: womensScore, total: mensScore + womensScore };
-  }
-
-  // ── LEADERBOARD ─────────────────────────────────────────────────
-  function loadLeaderboard() {
-    var container = document.getElementById('leaderboard-container');
-    if (!container) return;
-    container.innerHTML = '<p class="leaderboard-empty">Loading leaderboard...</p>';
-    picksApi.load(function(data) { renderLeaderboard(data.pickers || [], data.results || null); });
-  }
-
-  function renderLeaderboard(pickers, results) {
-    var container = document.getElementById('leaderboard-container');
-    var hasResults = results && (results.mens || results.womens);
-
-    if (!pickers.length) {
-      container.innerHTML = '<p class="leaderboard-empty">No picks submitted yet. Be the first!</p>';
-      return;
-    }
-
-    var scorers = pickers.map(function(p) {
-      var picks = p.picks || {};
-      // Sheet stores { mens, womens } directly; localStorage shape was the same
-      var unified = { mens: picks.mens || {}, womens: picks.womens || {} };
-      var score = hasResults ? calculateScore(unified, results) : null;
-      return { name: p.name, picks: unified, score: score };
-    });
-
-    if (hasResults) {
-      scorers.sort(function(a, b) {
-        return (b.score.total - a.score.total) || a.name.localeCompare(b.name);
-      });
-    }
-
-    var medals = ['&#x1F947;', '&#x1F948;', '&#x1F949;'];
-    var html = '<div class="leaderboard-table">';
-    html += '<div class="lb-row lb-header">';
-    html += '<span class="lb-rank">Rank</span>';
-    html += '<span class="lb-name">Name</span>';
-    if (hasResults) {
-      html += '<span class="lb-score">Men\'s</span>';
-      html += '<span class="lb-score">Women\'s</span>';
-      html += '<span class="lb-score lb-total">Total</span>';
-    } else {
-      html += '<span class="lb-score">Picks</span>';
-      html += '<span class="lb-score lb-total">Score</span>';
-    }
-    html += '</div>';
-
-    scorers.forEach(function(scorer, i) {
-      var rankDisplay = hasResults ? (medals[i] || '#' + (i + 1)) : '&mdash;';
-      var mensCount = (scorer.picks.mens && scorer.picks.mens.entrants) ? scorer.picks.mens.entrants.filter(function(e) { return e; }).length : 0;
-      var womensCount = (scorer.picks.womens && scorer.picks.womens.entrants) ? scorer.picks.womens.entrants.filter(function(e) { return e; }).length : 0;
-
-      html += '<div class="lb-row' + (i < 3 && hasResults ? ' lb-row--top3' : '') + '">';
-      html += '<span class="lb-rank">' + rankDisplay + '</span>';
-      html += '<span class="lb-name">' + scorer.name + '</span>';
-
-      if (hasResults && scorer.score) {
-        html += '<span class="lb-score">' + scorer.score.mens + '</span>';
-        html += '<span class="lb-score">' + scorer.score.womens + '</span>';
-        html += '<span class="lb-score lb-total">' + scorer.score.total + '</span>';
-      } else {
-        html += '<span class="lb-score">' + mensCount + '/30 &middot; ' + womensCount + '/30</span>';
-        html += '<span class="lb-score lb-total lb-tbd">TBD</span>';
-      }
-      html += '</div>';
-    });
-
-    html += '</div>';
-    html += '<div style="text-align:center;margin-top:14px"><button class="admin-toggle-btn" id="lb-refresh" type="button">Refresh Leaderboard</button></div>';
-    container.innerHTML = html;
-    var refresh = document.getElementById('lb-refresh');
-    if (refresh) refresh.addEventListener('click', loadLeaderboard);
-  }
-
-  // ── ADMIN PANEL ─────────────────────────────────────────────────
-  document.getElementById('admin-toggle').addEventListener('click', toggleAdmin);
-
-  var ADMIN_PIN = '8720';
-  var adminUnlocked = false;
-
-  function toggleAdmin() {
-    if (adminUnlocked) {
-      var panel = document.getElementById('admin-panel');
-      panel.hidden = !panel.hidden;
-      if (!panel.hidden) renderAdminPanel();
-      return;
-    }
-    var entered = prompt('Enter admin PIN to access results entry:');
-    if (entered === ADMIN_PIN) {
-      adminUnlocked = true;
-      var panel = document.getElementById('admin-panel');
-      panel.hidden = false;
-      renderAdminPanel();
-    } else if (entered !== null) {
-      alert('Incorrect PIN.');
-    }
-  }
-
-  function renderAdminPanel() {
-    var panel = document.getElementById('admin-panel');
-    panel.innerHTML = '<p class="leaderboard-empty">Loading current results...</p>';
-    picksApi.load(function(data) { renderAdminPanelWith(data.results || null); });
-  }
-  function renderAdminPanelWith(existing) {
-    var panel = document.getElementById('admin-panel');
-    var html = '<div class="admin-form">';
-    html += '<h3 class="admin-title">Enter Official Results</h3>';
-    html += '<p class="admin-note">Fill in the actual results after the show to calculate scores.</p>';
-
-    ['mens', 'womens'].forEach(function(gender) {
-      var label = gender === 'mens' ? "Men's" : "Women's";
-      html += '<h4 class="admin-section-title">' + label + ' Royal Rumble &mdash; Entry Order</h4>';
-      html += '<div class="admin-slots">';
-      for (var i = 1; i <= 30; i++) {
-        var val = (existing && existing[gender] && existing[gender].entrants) ? (existing[gender].entrants[i-1] || '') : '';
-        html += '<div class="admin-slot">';
-        html += '<span class="slot-number">' + i + '</span>';
-        html += '<input type="text" class="slot-input admin-input" data-gender="' + gender + '" data-slot="' + i + '" value="' + escapeHtml(val) + '" placeholder="Entrant ' + i + '">';
-        html += '</div>';
-      }
-      html += '</div>';
-
-      var sups = (existing && existing[gender]) ? existing[gender] : {};
-      html += '<h4 class="admin-section-title">' + label + ' Superlatives</h4>';
-      html += '<div class="superlatives-section">';
-      var supDefs = [
-        { id: gender+'-r-winner', label: '&#127942; Winner', val: sups.winner || '' },
-        { id: gender+'-r-runnerup', label: '&#129352; Runner-Up', val: sups.runnerUp || '' },
-        { id: gender+'-r-f4-1', label: '&#128293; Final Four #1', val: (sups.final4 && sups.final4[0]) || '' },
-        { id: gender+'-r-f4-2', label: '&#128293; Final Four #2', val: (sups.final4 && sups.final4[1]) || '' },
-        { id: gender+'-r-elim', label: '&#128165; Most Eliminations', val: sups.mostEliminations || '' },
-        { id: gender+'-r-longest', label: '&#9201; Longest Time', val: sups.longestTime || '' },
-        { id: gender+'-r-shortest', label: '&#9889; Shortest Time', val: sups.shortestTime || '' }
-      ];
-      supDefs.forEach(function(sup) {
-        html += '<div class="superlative-row"><label class="sup-label">' + sup.label + '</label>';
-        html += '<input type="text" class="sup-input admin-input" id="' + sup.id + '" value="' + escapeHtml(sup.val) + '"></div>';
-      });
-      html += '</div>';
-    });
-
-    html += '<button class="btn btn-gold" id="save-results-btn" type="button" style="margin-top:1.5rem;width:100%">Save Results &amp; Calculate Scores</button>';
-    html += '</div>';
-    panel.innerHTML = html;
-
-    document.getElementById('save-results-btn').addEventListener('click', saveResults);
-  }
-
-  function escapeHtml(s) {
-    return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  }
-
-  function saveResults() {
-    var results = { mens: { entrants: [], final4: [] }, womens: { entrants: [], final4: [] } };
-
-    ['mens', 'womens'].forEach(function(gender) {
-      for (var i = 1; i <= 30; i++) {
-        var input = document.querySelector('.admin-input[data-gender="' + gender + '"][data-slot="' + i + '"]');
-        results[gender].entrants.push(input ? input.value.trim() : '');
-      }
-      function v(id) { var e = document.getElementById(id); return e ? e.value.trim() : ''; }
-      results[gender].winner = v(gender+'-r-winner');
-      results[gender].runnerUp = v(gender+'-r-runnerup');
-      results[gender].final4 = [v(gender+'-r-f4-1'), v(gender+'-r-f4-2')];
-      results[gender].mostEliminations = v(gender+'-r-elim');
-      results[gender].longestTime = v(gender+'-r-longest');
-      results[gender].shortestTime = v(gender+'-r-shortest');
-    });
-
-    try { localStorage.setItem(RR2027_CONFIG.storagePrefix + '-results', JSON.stringify(results)); } catch(e) {}
-    var btn = document.getElementById('save-results-btn');
-    btn.textContent = 'Saving...';
-    btn.disabled = true;
-    picksApi.saveResults({ results: results }, function() {
-      btn.textContent = 'Save Results & Calculate Scores';
-      btn.disabled = false;
-      loadLeaderboard();
-      alert('Results saved! Leaderboard updated.');
-    });
-  }
-
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
 })();
 </script>
 </body>

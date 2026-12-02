@@ -1,0 +1,101 @@
+==Results==
+{{Pro wrestling results table}}
+
+===Women's Royal Rumble match entrances and eliminations===
+:{{Color box|#FBB|border=black}} – '''[[Raw (WWE brand)|Raw]]'''
+{{Sticky header}}
+{| class="wikitable sortable sticky-header"
+|-
+!Draw
+!Entrant
+!Brand/Status
+!Order
+!Eliminated by
+!Time
+!Elimination(s)
+|- style="background: #BBF ;
+| {{sort|01|1}}||[[Charlotte Flair]]||SmackDown||23||Lash Legend||51:20||2
+|- style="background: #BBF ;
+| {{sort|02|2}}||[[Alexa Bliss]]||SmackDown||5||Charlotte Flair||13:29||0
+|- style="background: gold ;
+| '''{{sort|14|14}}'''||'''[[Liv Morgan]]'''||'''Raw'''||'''{{sort|30|—}}'''||'''Winner'''||43:50||'''3'''
+|}
+
+===Men's Royal Rumble match entrances and eliminations===
+:{{Color box|#FBB|border=black}} – '''[[Raw (WWE brand)|Raw]]'''
+{{Sticky header}}
+{| class="wikitable sortable sticky-header"
+|-
+!Draw
+!Entrant
+!Brand/Status
+!Order
+!Eliminated by
+!Time
+!Elimination(s)
+|- style="background: #FFF ;
+| {{sort|01|1}}||[[Oba Femi]]||Unaffiliated||18||Brock Lesnar||39:04||5
+|- style="background: #FBB ;
+| {{sort|02|2}}||[[Bron Breakker]]||Raw||1||Oba Femi||00:10||0
+|- style="background: #BBF ;
+| {{sort|03|3}}||[[Solo Sikoa]]||SmackDown||3||Oba Femi||03:51||0
+|- style="background: #FBB ;
+| {{sort|04|4}}||[[Rey Mysterio]]||Raw (HOF)||4||Oba Femi||02:43||0
+|- style="background: #FBB ;
+| {{sort|05|5}}||[[Rusev (wrestler)|Rusev]]||Raw||2||Oba Femi||00:32||0
+|- style="background: #BBF ;
+| {{sort|06|6}}||[[Matt Cardona]]||SmackDown||5||Oba Femi||00:55||0
+|- style="background: #BBF ;
+| {{sort|07|7}}||[[Damian Priest]]||SmackDown||10||Royce Keys||11:06||0
+|- style="background: #FBB ;
+| {{sort|08|8}}||[[Je'Von Evans]]||Raw||22||Randy Orton||40:58||0
+|- style="background: lightgreen;
+| {{sort|09|9}}||[[Mr. Iguana]]||AAA||6||Trick Williams||02:05||0
+|- style="background: #BBF ;
+| {{sort|10|10}}||[[Trick Williams]]||SmackDown||9||Cody Rhodes||06:19||2
+|- style="background: #BBF ;
+| {{sort|11|11}}||[[Cody Rhodes]]||SmackDown||24||[[Drew McIntyre]]{{efn|Drew McIntyre was not an official participant in the match.}}||36:50||3
+|- style="background: #FBB ;
+| {{sort|12|12}}||[[Ludwig Kaiser|El Grande Americano]]||Raw||7|||"The Original" El Grande Americano||02:45||0
+|- style="background: #FBB ;
+| {{sort|13|13}}||[[Chad Gable|"The Original" El Grande Americano]]||Raw||8||Trick Williams||01:21||1
+|- style="background: #FFF ;
+| {{sort|14|14}}||[[Royce Keys]]||Unaffiliated||11||Bronson Reed||09:55||1
+|- style="background: #FBB ;
+| {{sort|15|15}}||[[Austin Theory]]||Raw||14||LA Knight||10:08||1
+|- style="background: #FBB ;
+| {{sort|16|16}}||[[Bronson Reed]]||Raw||15||LA Knight||09:02||2
+|- style="background: #BBF ;
+| {{sort|17|17}}||[[Ilja Dragunov]]||SmackDown||16||Brock Lesnar||11:00||0
+|- style="background: lightgreen ;
+| {{sort|18|18}}
+|[[La Parka (wrestler, born 1999)|La Parka]]<!----do not link to [[La Parka]], this is not the same wrestler---->
+|AAA||12||Austin Theory||04:26||0
+|- style="background: #FBB ;
+| {{sort|19|19}}||[[Dragon Lee (wrestler)|Dragon Lee]]||Raw||13||Bronson Reed||03:01||0
+|- style="background: #FBB ;
+| {{sort|20|20}}||[[Logan Paul]]||Raw||27||Roman Reigns||25:07||0
+|- style="background: #FBB ;
+| {{sort|21|21}}||[[LA Knight]]||Raw||21||Cody Rhodes||14:25||3
+|- style="background: #FFF ;
+| {{sort|22|22}}||[[Brock Lesnar]]||Unaffiliated||19||Cody Rhodes and LA Knight||05:32||3
+|- style="background: #BBF ;
+| {{sort|23|23}}||[[The Miz]]||SmackDown||20||Roman Reigns||07:05||0
+|- style="background: #BBF ;
+| {{sort|24|24}}||[[Rey Fenix]]||SmackDown||17||Brock Lesnar||00:28||0
+|- style="background: #FBB ;
+| {{sort|25|25}}||[[Jey Uso]]||Raw||26||Roman Reigns||13:08||0
+|- style="background: gold
+| '''{{sort|26|26}}'''||'''[[Roman Reigns]]'''||'''SmackDown'''||'''{{sort|30|—}}'''||'''Winner'''||'''15:48'''||'''5'''
+|- style="background: #BBF ;
+| {{sort|27|27}}||[[Jacob Fatu]]||SmackDown||25||Roman Reigns||09:01||0
+|- style="background: #FBB ;
+| {{sort|28|28}}||[[Pentagón Jr.|Penta]]||Raw||23||Gunther||06:01||0
+|- style="background: #BBF ;
+| {{sort|29|29}}||[[Randy Orton]]||SmackDown||28||Gunther||07:40||1
+|- style="background: #FBB ;
+| {{sort|30|30}}||[[Gunther (wrestler)|Gunther]]||Raw||29||Roman Reigns||07:51||2
+|}
+
+=== WWE Championship No. 1 Contender's Tournament ===
+{{See also|List of WWE tournaments}}

@@ -1,0 +1,668 @@
+{
+ "page": "Royal_Rumble_(2026)",
+ "mens": {
+  "entrants": [
+   {
+    "draw": 1,
+    "name": "Oba Femi",
+    "order": 18,
+    "eliminated_by": [
+     "Brock Lesnar"
+    ],
+    "seconds": 2344,
+    "eliminations": 5,
+    "winner": false
+   },
+   {
+    "draw": 2,
+    "name": "Bron Breakker",
+    "order": 1,
+    "eliminated_by": [
+     "Oba Femi"
+    ],
+    "seconds": 10,
+    "eliminations": 0,
+    "winner": false
+   },
+   {
+    "draw": 3,
+    "name": "Solo Sikoa",
+    "order": 3,
+    "eliminated_by": [
+     "Oba Femi"
+    ],
+    "seconds": 231,
+    "eliminations": 0,
+    "winner": false
+   },
+   {
+    "draw": 4,
+    "name": "Rey Mysterio",
+    "order": 4,
+    "eliminated_by": [
+     "Oba Femi"
+    ],
+    "seconds": 163,
+    "eliminations": 0,
+    "winner": false
+   },
+   {
+    "draw": 5,
+    "name": "Rusev",
+    "order": 2,
+    "eliminated_by": [
+     "Oba Femi"
+    ],
+    "seconds": 32,
+    "eliminations": 0,
+    "winner": false
+   },
+   {
+    "draw": 6,
+    "name": "Matt Cardona",
+    "order": 5,
+    "eliminated_by": [
+     "Oba Femi"
+    ],
+    "seconds": 55,
+    "eliminations": 0,
+    "winner": false
+   },
+   {
+    "draw": 7,
+    "name": "Damian Priest",
+    "order": 10,
+    "eliminated_by": [
+     "Royce Keys"
+    ],
+    "seconds": 666,
+    "eliminations": 0,
+    "winner": false
+   },
+   {
+    "draw": 8,
+    "name": "Je'Von Evans",
+    "order": 22,
+    "eliminated_by": [
+     "Randy Orton"
+    ],
+    "seconds": 2458,
+    "eliminations": 0,
+    "winner": false
+   },
+   {
+    "draw": 9,
+    "name": "Mr. Iguana",
+    "order": 6,
+    "eliminated_by": [
+     "Trick Williams"
+    ],
+    "seconds": 125,
+    "eliminations": 0,
+    "winner": false
+   },
+   {
+    "draw": 10,
+    "name": "Trick Williams",
+    "order": 9,
+    "eliminated_by": [
+     "Cody Rhodes"
+    ],
+    "seconds": 379,
+    "eliminations": 2,
+    "winner": false
+   },
+   {
+    "draw": 11,
+    "name": "Cody Rhodes",
+    "order": 24,
+    "eliminated_by": [
+     "Drew McIntyre"
+    ],
+    "seconds": 2210,
+    "eliminations": 3,
+    "winner": false
+   },
+   {
+    "draw": 12,
+    "name": "El Grande Americano",
+    "order": 7,
+    "eliminated_by": [
+     "\"The Original\" El Grande Americano"
+    ],
+    "seconds": 165,
+    "eliminations": 0,
+    "winner": false
+   },
+   {
+    "draw": 13,
+    "name": "\"The Original\" El Grande Americano",
+    "order": 8,
+    "eliminated_by": [
+     "Trick Williams"
+    ],
+    "seconds": 81,
+    "eliminations": 1,
+    "winner": false
+   },
+   {
+    "draw": 14,
+    "name": "Royce Keys",
+    "order": 11,
+    "eliminated_by": [
+     "Bronson Reed"
+    ],
+    "seconds": 595,
+    "eliminations": 1,
+    "winner": false
+   },
+   {
+    "draw": 15,
+    "name": "Austin Theory",
+    "order": 14,
+    "eliminated_by": [
+     "LA Knight"
+    ],
+    "seconds": 608,
+    "eliminations": 1,
+    "winner": false
+   },
+   {
+    "draw": 16,
+    "name": "Bronson Reed",
+    "order": 15,
+    "eliminated_by": [
+     "LA Knight"
+    ],
+    "seconds": 542,
+    "eliminations": 2,
+    "winner": false
+   },
+   {
+    "draw": 17,
+    "name": "Ilja Dragunov",
+    "order": 16,
+    "eliminated_by": [
+     "Brock Lesnar"
+    ],
+    "seconds": 660,
+    "eliminations": 0,
+    "winner": false
+   },
+   {
+    "draw": 18,
+    "name": "La Parka",
+    "order": 12,
+    "eliminated_by": [
+     "Austin Theory"
+    ],
+    "seconds": 266,
+    "eliminations": 0,
+    "winner": false
+   },
+   {
+    "draw": 19,
+    "name": "Dragon Lee",
+    "order": 13,
+    "eliminated_by": [
+     "Bronson Reed"
+    ],
+    "seconds": 181,
+    "eliminations": 0,
+    "winner": false
+   },
+   {
+    "draw": 20,
+    "name": "Logan Paul",
+    "order": 27,
+    "eliminated_by": [
+     "Roman Reigns"
+    ],
+    "seconds": 1507,
+    "eliminations": 0,
+    "winner": false
+   },
+   {
+    "draw": 21,
+    "name": "LA Knight",
+    "order": 21,
+    "eliminated_by": [
+     "Cody Rhodes"
+    ],
+    "seconds": 865,
+    "eliminations": 3,
+    "winner": false
+   },
+   {
+    "draw": 22,
+    "name": "Brock Lesnar",
+    "order": 19,
+    "eliminated_by": [
+     "Cody Rhodes",
+     "LA Knight"
+    ],
+    "seconds": 332,
+    "eliminations": 3,
+    "winner": false
+   },
+   {
+    "draw": 23,
+    "name": "The Miz",
+    "order": 20,
+    "eliminated_by": [
+     "Roman Reigns"
+    ],
+    "seconds": 425,
+    "eliminations": 0,
+    "winner": false
+   },
+   {
+    "draw": 24,
+    "name": "Rey Fenix",
+    "order": 17,
+    "eliminated_by": [
+     "Brock Lesnar"
+    ],
+    "seconds": 28,
+    "eliminations": 0,
+    "winner": false
+   },
+   {
+    "draw": 25,
+    "name": "Jey Uso",
+    "order": 26,
+    "eliminated_by": [
+     "Roman Reigns"
+    ],
+    "seconds": 788,
+    "eliminations": 0,
+    "winner": false
+   },
+   {
+    "draw": 26,
+    "name": "Roman Reigns",
+    "order": null,
+    "eliminated_by": [],
+    "seconds": 948,
+    "eliminations": 5,
+    "winner": true
+   },
+   {
+    "draw": 27,
+    "name": "Jacob Fatu",
+    "order": 25,
+    "eliminated_by": [
+     "Roman Reigns"
+    ],
+    "seconds": 541,
+    "eliminations": 0,
+    "winner": false
+   },
+   {
+    "draw": 28,
+    "name": "Penta",
+    "order": 23,
+    "eliminated_by": [
+     "Gunther"
+    ],
+    "seconds": 361,
+    "eliminations": 0,
+    "winner": false
+   },
+   {
+    "draw": 29,
+    "name": "Randy Orton",
+    "order": 28,
+    "eliminated_by": [
+     "Gunther"
+    ],
+    "seconds": 460,
+    "eliminations": 1,
+    "winner": false
+   },
+   {
+    "draw": 30,
+    "name": "Gunther",
+    "order": 29,
+    "eliminated_by": [
+     "Roman Reigns"
+    ],
+    "seconds": 471,
+    "eliminations": 2,
+    "winner": false
+   }
+  ]
+ },
+ "womens": {
+  "entrants": [
+   {
+    "draw": 1,
+    "name": "Charlotte Flair",
+    "order": 23,
+    "eliminated_by": [
+     "Lash Legend"
+    ],
+    "seconds": 3589,
+    "eliminations": 2,
+    "winner": false
+   },
+   {
+    "draw": 2,
+    "name": "Alexa Bliss",
+    "order": 5,
+    "eliminated_by": [
+     "Charlotte Flair"
+    ],
+    "seconds": 809,
+    "eliminations": 0,
+    "winner": false
+   },
+   {
+    "draw": 3,
+    "name": "Kiana James",
+    "order": 9,
+    "eliminated_by": [
+     "Raquel Rodriguez"
+    ],
+    "seconds": 1650,
+    "eliminations": 0,
+    "winner": false
+   },
+   {
+    "draw": 4,
+    "name": "Nia Jax",
+    "order": 4,
+    "eliminated_by": [
+     "Charlotte Flair"
+    ],
+    "seconds": 569,
+    "eliminations": 0,
+    "winner": false
+   },
+   {
+    "draw": 5,
+    "name": "Ivy Nile",
+    "order": 3,
+    "eliminated_by": [
+     "Jordynne Grace"
+    ],
+    "seconds": 384,
+    "eliminations": 0,
+    "winner": false
+   },
+   {
+    "draw": 6,
+    "name": "Lola Vice",
+    "order": 1,
+    "eliminated_by": [
+     "Jordynne Grace"
+    ],
+    "seconds": 272,
+    "eliminations": 0,
+    "winner": false
+   },
+   {
+    "draw": 7,
+    "name": "Candice LeRae",
+    "order": 2,
+    "eliminated_by": [
+     "Jordynne Grace"
+    ],
+    "seconds": 133,
+    "eliminations": 0,
+    "winner": false
+   },
+   {
+    "draw": 8,
+    "name": "Jordynne Grace",
+    "order": 8,
+    "eliminated_by": [
+     "Lash Legend"
+    ],
+    "seconds": 887,
+    "eliminations": 3,
+    "winner": false
+   },
+   {
+    "draw": 9,
+    "name": "Becky Lynch",
+    "order": 7,
+    "eliminated_by": [
+     "Nattie"
+    ],
+    "seconds": 455,
+    "eliminations": 1,
+    "winner": false
+   },
+   {
+    "draw": 10,
+    "name": "Sol Ruca",
+    "order": 28,
+    "eliminated_by": [
+     "Tiffany Stratton"
+    ],
+    "seconds": 3047,
+    "eliminations": 1,
+    "winner": false
+   },
+   {
+    "draw": 11,
+    "name": "Roxanne Perez",
+    "order": 12,
+    "eliminated_by": [
+     "Rhea Ripley"
+    ],
+    "seconds": 1332,
+    "eliminations": 0,
+    "winner": false
+   },
+   {
+    "draw": 12,
+    "name": "Maxxine Dupri",
+    "order": 6,
+    "eliminated_by": [
+     "Becky Lynch"
+    ],
+    "seconds": 167,
+    "eliminations": 0,
+    "winner": false
+   },
+   {
+    "draw": 13,
+    "name": "Nattie",
+    "order": 13,
+    "eliminated_by": [
+     "Liv Morgan"
+    ],
+    "seconds": 1381,
+    "eliminations": 1,
+    "winner": false
+   },
+   {
+    "draw": 14,
+    "name": "Liv Morgan",
+    "order": null,
+    "eliminated_by": [],
+    "seconds": 2630,
+    "eliminations": 3,
+    "winner": true
+   },
+   {
+    "draw": 15,
+    "name": "Lash Legend",
+    "order": 25,
+    "eliminated_by": [
+     "Rhea Ripley"
+    ],
+    "seconds": 2326,
+    "eliminations": 5,
+    "winner": false
+   },
+   {
+    "draw": 16,
+    "name": "Zelina",
+    "order": 10,
+    "eliminated_by": [
+     "Giulia"
+    ],
+    "seconds": 654,
+    "eliminations": 0,
+    "winner": false
+   },
+   {
+    "draw": 17,
+    "name": "Raquel Rodriguez",
+    "order": 27,
+    "eliminated_by": [
+     "Liv Morgan"
+    ],
+    "seconds": 2129,
+    "eliminations": 2,
+    "winner": false
+   },
+   {
+    "draw": 18,
+    "name": "Chelsea Green",
+    "order": 11,
+    "eliminated_by": [
+     "Rhea Ripley"
+    ],
+    "seconds": 515,
+    "eliminations": 0,
+    "winner": false
+   },
+   {
+    "draw": 19,
+    "name": "Giulia",
+    "order": 14,
+    "eliminated_by": [
+     "Lyra Valkyria"
+    ],
+    "seconds": 915,
+    "eliminations": 1,
+    "winner": false
+   },
+   {
+    "draw": 20,
+    "name": "Iyo Sky",
+    "order": 24,
+    "eliminated_by": [
+     "Lash Legend"
+    ],
+    "seconds": 1651,
+    "eliminations": 1,
+    "winner": false
+   },
+   {
+    "draw": 21,
+    "name": "Asuka",
+    "order": 15,
+    "eliminated_by": [
+     "Kairi Sane"
+    ],
+    "seconds": 876,
+    "eliminations": 0,
+    "winner": false
+   },
+   {
+    "draw": 22,
+    "name": "Rhea Ripley",
+    "order": 26,
+    "eliminated_by": [
+     "Raquel Rodriguez"
+    ],
+    "seconds": 1540,
+    "eliminations": 3,
+    "winner": false
+   },
+   {
+    "draw": 23,
+    "name": "Bayley",
+    "order": 18,
+    "eliminated_by": [
+     "Nikki Bella"
+    ],
+    "seconds": 982,
+    "eliminations": 0,
+    "winner": false
+   },
+   {
+    "draw": 24,
+    "name": "Jacy Jayne",
+    "order": 20,
+    "eliminated_by": [
+     "Sol Ruca"
+    ],
+    "seconds": 971,
+    "eliminations": 1,
+    "winner": false
+   },
+   {
+    "draw": 25,
+    "name": "Nikki Bella",
+    "order": 21,
+    "eliminated_by": [
+     "Lash Legend"
+    ],
+    "seconds": 842,
+    "eliminations": 1,
+    "winner": false
+   },
+   {
+    "draw": 26,
+    "name": "Lyra Valkyria",
+    "order": 17,
+    "eliminated_by": [
+     "Brie Bella"
+    ],
+    "seconds": 644,
+    "eliminations": 1,
+    "winner": false
+   },
+   {
+    "draw": 27,
+    "name": "Kelani Jordan",
+    "order": 19,
+    "eliminated_by": [
+     "Jacy Jayne"
+    ],
+    "seconds": 562,
+    "eliminations": 0,
+    "winner": false
+   },
+   {
+    "draw": 28,
+    "name": "Kairi Sane",
+    "order": 16,
+    "eliminated_by": [
+     "Iyo Sky"
+    ],
+    "seconds": 96,
+    "eliminations": 1,
+    "winner": false
+   },
+   {
+    "draw": 29,
+    "name": "Brie Bella",
+    "order": 22,
+    "eliminated_by": [
+     "Lash Legend"
+    ],
+    "seconds": 410,
+    "eliminations": 1,
+    "winner": false
+   },
+   {
+    "draw": 30,
+    "name": "Tiffany Stratton",
+    "order": 29,
+    "eliminated_by": [
+     "Liv Morgan"
+    ],
+    "seconds": 768,
+    "eliminations": 1,
+    "winner": false
+   }
+  ]
+ }
+}
