@@ -1,0 +1,49 @@
+{
+ "order": 4,
+ "id": "money-in-the-bank",
+ "name": "Money in the Bank",
+ "status": "upcoming",
+ "icon": "briefcase",
+ "format": "Men's & Women's Ladder Winners + Briefcase Props",
+ "blurb": "Pick who grabs each briefcase and call the big moments on the ladders.",
+ "rules": [
+  "Pick the winner of the men's and the women's ladder match.",
+  "Call who touches each briefcase first.",
+  "Pick a winner for the rest of the card."
+ ],
+ "sections": [
+  {
+   "id": "bonus",
+   "type": "props",
+   "label": "Ladder match picks",
+   "groups": [
+    {
+     "id": "mens",
+     "label": "Men's ladder match"
+    },
+    {
+     "id": "womens",
+     "label": "Women's ladder match"
+    }
+   ],
+   "questions": [
+    {
+     "id": "winner",
+     "label": "Briefcase winner"
+    },
+    {
+     "id": "touch",
+     "label": "First to touch the briefcase"
+    }
+   ]
+  },
+  {
+   "id": "card",
+   "type": "matches",
+   "label": "Match card"
+  }
+ ],
+ "slug": "money-in-the-bank",
+ "key": "money-in-the-bank",
+ "note": "Planned format. It may change before the game opens."
+}

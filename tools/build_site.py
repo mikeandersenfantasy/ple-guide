@@ -1,5 +1,6 @@
 """Build every page of the site. Run from the site folder: python tools/build_site.py
-Edit the copy and page list here, not in the generated HTML files."""
+Shows live in data/events/*.json. Add a file there and build again to add a show.
+Edit copy here, not in the generated HTML files."""
 from __future__ import annotations
 
 import html
@@ -7,28 +8,11 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SITE = {
-    "name": "WWE PLE Guide",
-    "url": "https://mikeandersenfantasy.github.io/ple-guide/",
-    "base": "/ple-guide/",
-    "repo": "https://github.com/mikeandersenfantasy/ple-guide",
-}
-RUMBLE = {
-    "name": "Royal Rumble 2027",
-    "date": "2027-02-06",
-    "date_text": "Saturday, February 6, 2027",
-    "venue": "State Farm Stadium",
-    "city": "Glendale, Arizona",
-}
-# Games that are not open yet: (folder, name, icon)
-SOON = [
-    ("elimination-chamber", "Elimination Chamber", "cube"),
-    ("wrestlemania", "WrestleMania", "star"),
-    ("money-in-the-bank", "Money in the Bank", "briefcase"),
-    ("summerslam", "SummerSlam", "sun"),
-    ("survivor-series", "Survivor Series", "shield-chevron"),
-]
-NAV = [("rumble/", "Royal Rumble"), ("#games", "Games"), ("leaderboard/", "Leaderboard"), ("how-it-works/", "How it works")]
+SITE = {"name": "WWE PLE Guide", "url": "https://mikeandersenfantasy.github.io/ple-guide/", "base": "/ple-guide/",
+        "repo": "https://github.com/mikeandersenfantasy/ple-guide"}
+EVENTS = sorted((json.loads(p.read_text(encoding="utf-8")) for p in (ROOT / "data" / "events").glob("*.json")), key=lambda x: x["order"])
+OPEN = next(x for x in EVENTS if x["status"] == "open")
+NAV = [(OPEN["slug"] + "/", OPEN["name"]), ("#games", "Games"), ("leaderboard/", "Leaderboard"), ("how-it-works/", "How it works")]
 ICONS = json.loads((ROOT / "tools" / "icons.json").read_text())
 e = html.escape
 
@@ -38,12 +22,14 @@ def icon(name: str) -> str:
     return f'<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor">{paths}</svg>'
 
 
-LOGO = ('<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#f2b84b"/>'
+LOGO = ('<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#f59e0b"/>'
         '<path d="M6 16.5l1.2-7 3.3 3.2L12 7.5l1.5 5.2 3.3-3.2 1.2 7z" fill="#131209"/></svg>')
+ARROW = icon("arrow-right")
+ENGINE_ICONS = {k: icon(k) for k in ("x", "caret-up", "caret-down", "magnifying-glass", "target", "shuffle")}
 
 
 def ld(data: dict) -> str:
-    return '<script type="application/ld+json">' + json.dumps(data, separators=(",", ":")) + "</script>"
+    return '<script type="application/ld+json">' + json.dumps(data, separators=(",", ":")) + "</script>\n"
 
 
 def crumbs(path: str, title: str) -> str:
@@ -52,23 +38,21 @@ def crumbs(path: str, title: str) -> str:
         {"@type": "ListItem", "position": 2, "name": title, "item": SITE["url"] + path}]})
 
 
-def page(path: str, title: str, desc: str, body: str, *, current: str = "", head: str = "", scripts: str = "", absolute: bool = False) -> None:
-    """path is '' for the home page or 'folder/' for the rest."""
+def countdown(ev: dict) -> str:
+    cells = "".join(f'<li><b data-cd="{k}">00</b><span>{label}</span></li>' for k, label in (("d", "Days"), ("h", "Hours"), ("m", "Mins"), ("s", "Secs")))
+    return (f'<div class="countdown" data-countdown="{ev["date"]}T00:00:00" data-countdown-label="Show day in" role="timer" aria-label="Countdown to {e(ev["edition"])}">'
+            f'<p class="caption-3 muted" data-cd-label>Show day in</p><ol class="num">{cells}</ol></div>')
+
+
+def page(path: str, title: str, desc: str, body: str, *, current: str = "", head: str = "", scripts: str = "", theme: str = "", absolute: bool = False) -> None:
+    """path is '' for the home page, 'folder/' for the rest, or '404'."""
     r = SITE["base"] if absolute else ("../" if path else "")
     home = r or "./"
-
-    def href(target: str) -> str:
-        return (home + target) if target.startswith("#") else r + target
-
-    def links(cls: str) -> str:
-        out = []
-        for target, label in NAV:
-            cur = ' aria-current="page"' if target == current else ""
-            out.append(f'<a class="{cls}" href="{href(target)}"{cur}>{label}</a>')
-        return "".join(out)
-
+    items = "".join(
+        f'<li><a class="title-4" href="{(home + t) if t.startswith("#") else r + t}"{" aria-current=\"page\"" if t == current else ""}>{label}</a></li>'
+        for t, label in NAV)
     full = f"{title} | {SITE['name']}" if path else title
-    url = SITE["url"] + path
+    url = SITE["url"] + ("" if path == "404" else path)
     doc = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -84,33 +68,34 @@ def page(path: str, title: str, desc: str, body: str, *, current: str = "", head
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE['url']}assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#090a0f">
 <link rel="icon" href="{r}favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="{r}site.webmanifest">
 <link rel="preload" href="{r}assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{r}assets/fonts/display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{r}assets/site.css">
 {head}<script>document.documentElement.className = "js";</script>
 </head>
-<body>
+<body data-ple="{theme or OPEN['id']}">
 <a class="skip button-sm" href="#main">Skip to content</a>
-<header>
-  <nav class="nav" aria-label="Main">
-    <a class="brand heading-6" href="{home}" aria-label="{SITE['name']} home">{LOGO}<span>PLE Guide</span></a>
-    <div class="nav-links">{links('title-4')}</div>
-    <a class="btn button-sm" href="{r}rumble/">Fill in your card</a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
-  </nav>
-  <div class="menu" id="menu">{links('heading-4')}<a class="heading-4" href="{r}legal/">Legal</a></div>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="{home}" aria-label="{SITE['name']} home">{LOGO}<span>PLE Guide</span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main"><ul>{items}</ul></nav>
+    <a class="btn button-sm cta" href="{r}{OPEN['slug']}/">Fill in your card</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">{icon('list')}</button>
+  </div>
 </header>
+<div class="scrim"></div>
 <main id="main">
 {body}
 </main>
 <footer class="footer">
   <div class="wrap">
     <div class="footer-grid">
-      <a class="brand heading-6" href="{home}">{LOGO}<span>PLE Guide</span></a>
+      <a class="brand" href="{home}">{LOGO}<span>PLE Guide</span></a>
       <nav aria-label="Footer">
-        <a class="body-6" href="{r}rumble/">Royal Rumble</a>
+        <a class="body-6" href="{r}{OPEN['slug']}/">{OPEN['name']}</a>
         <a class="body-6" href="{r}leaderboard/">Leaderboard</a>
         <a class="body-6" href="{r}how-it-works/">How it works</a>
         <a class="body-6" href="{r}legal/">Legal</a>
@@ -123,59 +108,41 @@ def page(path: str, title: str, desc: str, body: str, *, current: str = "", head
 {scripts}</body>
 </html>
 """
-    out = ROOT / path / "index.html" if path != "404" else ROOT / "404.html"
+    out = ROOT / "404.html" if path == "404" else ROOT / path / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(doc, encoding="utf-8", newline="\n")
 
 
-def hero_art() -> str:
-    crowd = "".join(f'<rect x="{x}" y="{250 + (i * 7) % 21}" width="34" height="60" rx="17"/>' for i, x in enumerate(range(-6, 1200, 41)))
-    stars = "".join(f'<circle class="twinkle {c}" cx="{x}" cy="{y}" r="{rad}"/>' for x, y, rad, c in [
-        (90, 70, 3, ""), (210, 130, 2, "b"), (330, 54, 2, "c"), (880, 60, 3, "b"), (1010, 120, 2, ""), (1120, 72, 2, "c"), (450, 110, 2, "c"), (760, 130, 2, "")])
-    ropes = "".join(f'<path d="M352 {y}H848" stroke="{col}" stroke-width="5" stroke-linecap="round"/>' for y, col in [(292, "#f2b84b"), (316, "#d9d9d9"), (340, "#f2b84b")])
-    posts = "".join(f'<rect x="{x}" y="272" width="16" height="112" rx="5" fill="#3a3a3a"/><rect x="{x - 3}" y="284" width="22" height="64" rx="6" fill="#f2b84b"/>' for x in (336, 848))
-    tiles = "".join(
-        f'<g class="float {c}"><rect x="{x}" y="{y}" width="72" height="72" rx="14" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"/>'
-        f'<text x="{x + 36}" y="{y + 47}" text-anchor="middle" font-family="Geist, system-ui, sans-serif" font-size="30" font-weight="600" fill="{ink}">{n}</text></g>'
-        for x, y, n, c, fill, stroke, sw, ink in [
-            (96, 150, "1", "", "#272727", "#3a3a3a", 1.5, "#a3a3a3"), (204, 196, "2", "b", "#272727", "#3a3a3a", 1.5, "#a3a3a3"),
-            (952, 196, "29", "c", "#272727", "#3a3a3a", 1.5, "#a3a3a3"), (1040, 144, "30", "b", "#f2b84b", "#f2b84b", 3, "#131209")])
-    return f"""<div class="hero-art"><svg viewBox="0 0 1200 460" role="img" aria-label="Spotlights sweep over a wrestling ring while entry numbers 1, 2, 29 and 30 float beside it">
-  <rect width="1200" height="460" fill="#131209"/>
-  <g fill="#f2b84b">{stars}</g>
-  <g fill="#1f1f1f">{crowd}</g>
-  <rect y="300" width="1200" height="160" fill="#181818"/>
-  <rect y="296" width="1200" height="4" fill="#272727"/>
-  <polygon class="beam" points="600,40 380,460 620,460" fill="#f2b84b" opacity="0.14"/>
-  <polygon class="beam two" points="600,40 600,460 800,460" fill="#ffffff" opacity="0.06"/>
-  <rect x="0" y="20" width="1200" height="10" fill="#272727"/>
-  <rect x="570" y="20" width="60" height="34" rx="6" fill="#313131"/>
-  <circle cx="600" cy="50" r="10" fill="#f2b84b"/>
-  {posts}{ropes}
-  <rect x="316" y="372" width="568" height="18" rx="4" fill="#3a3a3a"/>
-  <rect x="330" y="390" width="540" height="70" fill="#1f1f1f"/>
-  <rect x="330" y="390" width="540" height="6" fill="#272727"/>
-  {tiles}
-</svg></div>"""
+def engine(ev: dict) -> str:
+    cfg = {k: ev[k] for k in ("id", "key", "name", "status", "sections") if k in ev}
+    cfg.update({k: ev[k] for k in ("scoring", "eventUrl", "resultsUrl") if k in ev})
+    cfg["root"] = "../"
+    return (f"<script>window.PLE_EVENT = {json.dumps(cfg, separators=(',', ':'))};window.PLE_ICONS = {json.dumps(ENGINE_ICONS, separators=(',', ':'))};</script>\n"
+            + ('<script src="../assets/rumble-scoring.js" defer></script>\n' if ev.get("scoring") == "rumble" else "")
+            + '<script src="../assets/engine.js" defer></script>\n')
 
 
-CHECK = icon("check-circle")
-ARROW = icon("arrow-right")
-
-
-def game_cards(r: str) -> str:
-    cards = [f"""<a class="card reveal" href="{r}rumble/">
-        <div class="card-top"><span class="icon-tile">{icon('crown')}</span><span class="pill live caption-3">Open now</span></div>
-        <h3 class="heading-6">Royal Rumble</h3>
-        <p class="body-6 muted">Call the entry order for both 30 person matches, then make your bonus picks. {RUMBLE['date_text']}.</p>
-      </a>"""]
-    for slug, name, ic in SOON:
-        cards.append(f"""<a class="card off reveal" href="{r}{slug}/">
-        <div class="card-top"><span class="icon-tile">{icon(ic)}</span><span class="pill caption-3">In the works</span></div>
-        <h3 class="heading-6">{name}</h3>
-        <p class="body-6 muted">A picks game for this show is being built.</p>
-      </a>""")
-    return "\n      ".join(cards)
+def game_card(ev: dict) -> str:
+    live = ev["status"] == "open"
+    pill = ('<span class="pill live caption-3"><span class="dot"></span>Open now</span>' if live else '<span class="pill caption-3">Upcoming</span>')
+    if live:
+        action = f'<a class="btn button-sm" href="{ev["slug"]}/">Fill in your card {ARROW}</a>'
+        extra = ""
+    else:
+        did = "rules-" + ev["id"]
+        rules = "".join(f"<li>{e(x)}</li>" for x in ev.get("rules", []))
+        action = f'<button class="btn ghost button-sm" type="button" data-dialog="{did}">Preview rules</button>'
+        extra = f"""<dialog class="sheet" id="{did}" aria-labelledby="{did}-t">
+          <div class="sheet-head"><h3 class="heading-6" id="{did}-t">{e(ev['name'])}: planned rules</h3><button type="button" class="icon-btn" data-close aria-label="Close">{icon('x')}</button></div>
+          <div class="sheet-body"><p class="format body-3">{e(ev['format'])}</p><ul class="rules body-6">{rules}</ul><p class="note body-6">{e(ev.get('note', ''))}</p><div><a class="btn button-sm" href="{ev['slug']}/">See the full preview {ARROW}</a></div></div>
+        </dialog>"""
+    return f"""<article class="card game reveal" data-ple="{ev['id']}">
+        <div class="card-top"><span class="icon-tile">{icon(ev['icon'])}</span>{pill}</div>
+        <h3 class="heading-5">{e(ev['name'])}</h3>
+        <p class="format body-5">{e(ev['format'])}</p>
+        <p class="body-6 muted">{e(ev['blurb'])}</p>
+        {action}{extra}
+      </article>"""
 
 
 POINTS_ORDER = [("Direct hit: right wrestler, right entry number", "10"), ("Surprise entrant shows up, wrong number", "5"),
@@ -190,7 +157,12 @@ FAQ = [
     ("Where do the results come from?", "After the show, the entry and elimination tables are pulled from the event's Wikipedia page. They are only used once both tables are complete: 30 entrants and one winner in each."),
     ("What counts as a surprise entrant?", "Anyone who was not on the announced list when cards locked."),
     ("What happens on a tie?", "Ties on points go to whoever guessed closest to the real match lengths."),
+    ("How do I move my card to another phone or computer?", "Open Save card, copy your share code, and load that code on the other device."),
 ]
+
+
+def badges(rows: list[tuple[str, str]]) -> str:
+    return '<div class="badges">' + "".join(f'<span class="badge">{e(a)}<b>{e(b)}</b></span>' for a, b in rows) + "</div>"
 
 
 def table(rows: list[tuple[str, str]], first: str) -> str:
@@ -199,29 +171,39 @@ def table(rows: list[tuple[str, str]], first: str) -> str:
 
 
 def build() -> None:
-    date_line = f"{RUMBLE['date_text']} · {RUMBLE['venue']}, {RUMBLE['city']}"
+    rr = OPEN
+    date_line = f"{rr['dateText']} · {rr['venue']}, {rr['city']}"
+    eyebrow = f'<p class="eyebrow caption-3"><span class="dot"></span>{e(rr["eyebrow"])}</p>'
 
     # Home
+    preview = "".join(
+        f'<li><span class="n">{n}</span><span class="who"><span class="body-5">{who}</span><span class="caption-2 muted">{sub}</span></span><span class="pill {cls} caption-3">{pill}</span></li>'
+        for n, who, sub, cls, pill in [
+            (1, "Your opener", "Entry spot 1", "live", "Announced"), (2, "Your second pick", "Entry spot 2", "gold", "Surprise pick")])
+    preview += '<li class="gap" aria-hidden="true">···</li>'
+    preview += "".join(
+        f'<li><span class="n">{n}</span><span class="who"><span class="body-5">{who}</span><span class="caption-2 muted">{sub}</span></span><span class="pill {cls} caption-3">{pill}</span></li>'
+        for n, who, sub, cls, pill in [
+            (29, "Your late surprise", "Entry spot 29", "gold", "Surprise pick"), (30, "Your closer", "Entry spot 30", "", "Locked")])
     page("", f"{SITE['name']}: free picks games for WWE's biggest shows",
          "Free prediction games for WWE premium live events. Fill in a Royal Rumble scorecard for the men's and women's matches and see how you stack up.",
          f"""
 <section class="hero">
   <div class="wrap">
     <div class="hero-copy">
-      <p class="caption-3 accent hero-date"><span>{RUMBLE['name']}</span><span class="pill caption-3" data-days-to="{RUMBLE['date']}">{RUMBLE['date_text']}</span></p>
+      {eyebrow}
       <h1 class="heading-1 hero-title">Thirty entrants. One ring.<br>Call it before the bell.</h1>
       <p class="body-3 hero-sub">Free picks games for WWE's biggest shows. Start with the Royal Rumble: place all 30 entrants for the men's and women's matches, make your bonus picks, and see who in your group called it best.</p>
       <div class="hero-actions">
-        <a class="btn big button-lg" href="rumble/">Fill in your card {ARROW}</a>
-        <a class="btn ghost big button-lg" href="how-it-works/">How scoring works</a>
+        <a class="btn big button-lg" href="{rr['slug']}/">Fill in your card {ARROW}</a>
+        <a class="btn ghost big button-lg" href="#how">How scoring works</a>
       </div>
-      <ul class="hero-proof caption-1">
-        <li>{CHECK}Free to play, no prizes</li>
-        <li>{CHECK}Men's and women's matches</li>
-        <li>{CHECK}Picks stay hidden until the bell</li>
-      </ul>
+      {countdown(rr)}
     </div>
-    {hero_art()}
+    <div class="preview" role="img" aria-label="A sample scorecard showing entry spots 1, 2, 29 and 30">
+      <div class="preview-head"><span class="caption-3 accent">Live card preview</span><span class="pill caption-3 num">4 of 30 placed</span></div>
+      <ol class="stack" style="gap:12px">{preview}</ol>
+    </div>
   </div>
 </section>
 
@@ -235,10 +217,10 @@ def build() -> None:
   <div class="wrap">
     <div class="section-head reveal">
       <h2 class="heading-2">The games</h2>
-      <p class="body-3 muted">One game per show. The Royal Rumble is open now and the rest are on the way.</p>
+      <p class="body-3 muted">One game per show. The Royal Rumble is open now. The rest show their planned format.</p>
     </div>
     <div class="grid three">
-      {game_cards('')}
+      {''.join(game_card(x) for x in EVENTS)}
     </div>
   </div>
 </section>
@@ -247,11 +229,12 @@ def build() -> None:
   <div class="wrap">
     <div class="section-head reveal">
       <h2 class="heading-2">How the Rumble game works</h2>
+      <p class="body-3 muted">Three steps, and every point value is right here.</p>
     </div>
     <div class="grid three">
-      <div class="card reveal"><span class="icon-tile">{icon('list-numbers')}</span><h3 class="heading-6"><span class="step-num">1.</span> Place 30 names</h3><p class="body-6 muted">Put every announced entrant on your card, then fill the open spots with your surprise picks.</p></div>
-      <div class="card reveal"><span class="icon-tile">{icon('trophy')}</span><h3 class="heading-6"><span class="step-num">2.</span> Make your bonus picks</h3><p class="body-6 muted">Winner, runner up, final four, most eliminations, longest and shortest time, and first one out.</p></div>
-      <div class="card reveal"><span class="icon-tile">{icon('cloud-arrow-down')}</span><h3 class="heading-6"><span class="step-num">3.</span> Results come in</h3><p class="body-6 muted">After the show the results are pulled in and every card is scored the same way.</p></div>
+      <div class="card reveal"><span class="step-num">01</span><h3 class="heading-6">Place 30 names</h3><p class="body-6 muted">Put every announced entrant on your card, then fill the open spots with your surprise picks.</p>{badges([("Exact entry hit", "+10"), ("Within 2 spots", "+3"), ("Surprise shows up", "+5"), ("Announced shows up", "+2")])}</div>
+      <div class="card reveal"><span class="step-num">02</span><h3 class="heading-6">Make your bonus picks</h3><p class="body-6 muted">Seven kinds of picks for each match, chosen from the names on your card.</p>{badges([("Winner", "+20"), ("Runner up", "+10"), ("Final four", "+5 each"), ("Most eliminations", "+10"), ("Iron Man", "+10"), ("Santino", "+10"), ("First out", "+10")])}</div>
+      <div class="card reveal"><span class="step-num">03</span><h3 class="heading-6">Results come in</h3><p class="body-6 muted">After the show the results are pulled in and every card is scored the same way.</p>{badges([("Tiebreaker", "Match length")])}</div>
     </div>
   </div>
 </section>
@@ -261,56 +244,47 @@ def build() -> None:
     <div class="cta-band reveal">
       <h2 class="heading-3">Your card takes a few minutes.</h2>
       <p class="body-3 muted">{date_line}.</p>
-      <a class="btn big button-lg" href="rumble/">Fill in your card {ARROW}</a>
+      <a class="btn big button-lg" href="{rr['slug']}/">Fill in your card {ARROW}</a>
     </div>
   </div>
 </section>
-""", head=ld({"@context": "https://schema.org", "@type": "WebSite", "name": SITE["name"], "url": SITE["url"]}) + "\n")
+""", head=ld({"@context": "https://schema.org", "@type": "WebSite", "name": SITE["name"], "url": SITE["url"]}))
 
-    # Royal Rumble scorecard
-    event_ld = ld({"@context": "https://schema.org", "@type": "Event", "name": "WWE " + RUMBLE["name"], "startDate": RUMBLE["date"],
+    # The open game
+    event_ld = ld({"@context": "https://schema.org", "@type": "Event", "name": "WWE " + rr["edition"], "startDate": rr["date"],
                    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-                   "location": {"@type": "Place", "name": RUMBLE["venue"], "address": {"@type": "PostalAddress", "addressLocality": "Glendale", "addressRegion": "AZ", "addressCountry": "US"}}})
-    page("rumble/", f"{RUMBLE['name']} scorecard",
+                   "location": {"@type": "Place", "name": rr["venue"], "address": {"@type": "PostalAddress", "addressLocality": "Glendale", "addressRegion": "AZ", "addressCountry": "US"}}})
+    page(rr["slug"] + "/", f"{rr['edition']} scorecard",
          "Fill in your Royal Rumble 2027 scorecard: entry order, surprise entrants and bonus picks for the men's and women's matches.",
          f"""
 <div class="wrap">
   <div class="page-head">
-    <p class="caption-3 accent hero-date"><span>Royal Rumble game</span><span class="pill caption-3" data-days-to="{RUMBLE['date']}">{RUMBLE['date_text']}</span></p>
-    <h1 class="heading-2">{RUMBLE['name']} scorecard</h1>
+    {eyebrow}
+    <h1 class="heading-2">{rr['edition']} scorecard</h1>
     <p class="body-3 muted">{date_line}. Place 30 names for each match, make your bonus picks, and change your card as often as you like until the bell.</p>
+    {countdown(rr)}
     <div class="hero-actions"><a class="btn ghost button-sm" href="../how-it-works/">How scoring works</a><a class="btn ghost button-sm" href="../leaderboard/">Leaderboard</a></div>
   </div>
-  <div class="narrow" id="rc-card"><p class="note body-6">Loading the scorecard. If nothing shows up, turn on JavaScript and reload.</p></div>
+  <div class="g-wrap" id="ple-game"><p class="note body-6">Loading the scorecard. If nothing shows up, turn on JavaScript and reload.</p></div>
 </div>
-""", current="rumble/", head='<link rel="stylesheet" href="../assets/rumble.css">\n' + event_ld + "\n" + crumbs("rumble/", "Royal Rumble") + "\n",
-         scripts="""<script>window.RUMBLE_EVENT = { eventKey: 'rr2027', name: 'Royal Rumble 2027', size: 30, eventUrl: '../data/rr-2027/event.json', resultsUrl: '../data/rr-2027/results.json' };</script>
-<script src="../assets/picks-store.js" defer></script>
-<script src="../assets/rumble-scoring.js" defer></script>
-<script src="../assets/rumble-card.js" defer></script>
-""")
+""", current=rr["slug"] + "/", theme=rr["id"], head='<link rel="stylesheet" href="../assets/game.css">\n' + event_ld + crumbs(rr["slug"] + "/", rr["name"]), scripts=engine(rr))
 
     # Leaderboard
     page("leaderboard/", "Leaderboard", "Royal Rumble 2027 leaderboard. Picks stay hidden until cards lock, then every card is scored from the results.",
          f"""
 <div class="wrap">
   <div class="page-head">
-    <p class="caption-3 accent">{RUMBLE['name']}</p>
+    <p class="eyebrow caption-3">{rr['edition']}</p>
     <h1 class="heading-2">Leaderboard</h1>
     <p class="body-3 muted">One board for everyone. Picks stay hidden until cards lock. After the show, every card is scored from the results.</p>
   </div>
   <div class="narrow stack">
-    <div class="rc-card"><div id="rc-board"><p class="rc-hint">Loading the leaderboard.</p></div></div>
+    <div class="g-card" id="ple-board"><p class="g-hint">Loading the leaderboard.</p></div>
     <p class="note body-6">Season standings across every show will be added as more games open.</p>
-    <div><a class="btn button-md" href="../rumble/">Fill in your card {ARROW}</a></div>
+    <div><a class="btn button-md" href="../{rr['slug']}/">Fill in your card {ARROW}</a></div>
   </div>
 </div>
-""", current="leaderboard/", head='<link rel="stylesheet" href="../assets/rumble.css">\n' + crumbs("leaderboard/", "Leaderboard") + "\n",
-         scripts="""<script>window.RUMBLE_EVENT = { eventKey: 'rr2027', name: 'Royal Rumble 2027', size: 30, eventUrl: '../data/rr-2027/event.json', resultsUrl: '../data/rr-2027/results.json' };</script>
-<script src="../assets/picks-store.js" defer></script>
-<script src="../assets/rumble-scoring.js" defer></script>
-<script src="../assets/rumble-card.js" defer></script>
-""")
+""", current="leaderboard/", head='<link rel="stylesheet" href="../assets/game.css">\n' + crumbs("leaderboard/", "Leaderboard"), scripts=engine(rr))
 
     # How it works
     faq_html = "".join(f'<details><summary class="title-3">{e(q)}</summary><p class="a body-6">{e(a)}</p></details>' for q, a in FAQ)
@@ -320,7 +294,7 @@ def build() -> None:
          f"""
 <div class="wrap">
   <div class="page-head">
-    <p class="caption-3 accent">Royal Rumble game</p>
+    <p class="eyebrow caption-3">Royal Rumble game</p>
     <h1 class="heading-2">How it works</h1>
     <p class="body-3 muted">Two matches, 30 spots each. You score for the entry order you call and for your bonus picks.</p>
   </div>
@@ -335,26 +309,31 @@ def build() -> None:
     <div class="faq reveal">{faq_html}</div>
   </div>
 </section>
-<div class="wrap"><div class="cta-band reveal"><h2 class="heading-3">Ready to call it?</h2><a class="btn big button-lg" href="../rumble/">Fill in your card {ARROW}</a></div></div>
-""", current="how-it-works/", head=faq_ld + "\n" + crumbs("how-it-works/", "How it works") + "\n")
+<div class="wrap"><div class="cta-band reveal"><h2 class="heading-3">Ready to call it?</h2><a class="btn big button-lg" href="../{rr['slug']}/">Fill in your card {ARROW}</a></div></div>
+""", current="how-it-works/", head=faq_ld + crumbs("how-it-works/", "How it works"))
 
-    # Games that are not open yet
-    for slug, name, ic in SOON:
-        page(f"{slug}/", f"{name} picks game", f"A free {name} picks game is being built. The Royal Rumble game is open now.",
+    # Shows that are not open yet: a rules preview built from the same widgets
+    for ev in EVENTS:
+        if ev["status"] == "open":
+            continue
+        rules = "".join(f"<li>{e(x)}</li>" for x in ev.get("rules", []))
+        page(ev["slug"] + "/", f"{ev['name']} picks game", f"Preview of the planned {ev['name']} picks game: {ev['format']}.",
              f"""
 <div class="wrap">
   <div class="page-head">
-    <p class="caption-3 accent">In the works</p>
-    <h1 class="heading-2">{name} picks game</h1>
-    <p class="body-3 muted">A picks game for {name} is being built. It will open here before the show.</p>
+    <p class="eyebrow caption-3">Upcoming · Date to be announced</p>
+    <h1 class="heading-2">{e(ev['name'])} picks game</h1>
+    <p class="format body-3">{e(ev['format'])}</p>
+    <p class="body-3 muted">{e(ev['blurb'])}</p>
   </div>
-  <div class="empty narrow">
-    <span class="icon-tile">{icon(ic)}</span>
-    <p class="body-3">The Royal Rumble game is open now.</p>
-    <a class="btn button-md" href="../rumble/">Fill in your card {ARROW}</a>
+  <div class="narrow stack">
+    <div class="card"><h2 class="heading-5">Planned rules</h2><ul class="rules body-6">{rules}</ul><p class="note body-6">{e(ev.get('note', ''))}</p></div>
+    <h2 class="heading-5">What the card will look like</h2>
+    <div class="g-wrap" id="ple-game"></div>
+    <div class="cta-band"><h2 class="heading-3">The Royal Rumble game is open now.</h2><a class="btn button-md" href="../{rr['slug']}/">Fill in your card {ARROW}</a></div>
   </div>
 </div>
-""", head=crumbs(f"{slug}/", name) + "\n")
+""", theme=ev["id"], head='<link rel="stylesheet" href="../assets/game.css">\n' + crumbs(ev["slug"] + "/", ev["name"]), scripts=engine(ev))
 
     # Legal
     page("legal/", "Legal", "Fan project notice, privacy and contact details for WWE PLE Guide.",
@@ -372,14 +351,14 @@ def build() -> None:
     <p>To ask a question or request that something be removed, <a class="accent" href="{SITE['repo']}/issues">open an issue on the project's GitHub page</a>. Removal requests from rights holders will be acted on.</p>
   </div>
 </div>
-""", head=crumbs("legal/", "Legal") + "\n")
+""", head=crumbs("legal/", "Legal"))
 
     # 404, with old links sent to their new pages
     page("404", "Page not found", "That page is not here.",
          f"""
 <div class="wrap">
-  <div class="page-head"><h1 class="heading-2">That page is not here.</h1><p class="body-3 muted">It may have moved when the site was rebuilt.</p></div>
-  <div class="hero-actions"><a class="btn button-md" href="{SITE['base']}">Go to the home page</a><a class="btn ghost button-md" href="{SITE['base']}rumble/">Royal Rumble scorecard</a></div>
+  <div class="page-head"><h1 class="heading-2">That page is not here.</h1><p class="body-3 muted">It may have moved when the site was rebuilt.</p>
+  <div class="hero-actions"><a class="btn button-md" href="{SITE['base']}">Go to the home page</a><a class="btn ghost button-md" href="{SITE['base']}{rr['slug']}/">{rr['name']} scorecard</a></div></div>
 </div>
 """, head=f"""<meta name="robots" content="noindex">
 <script>(function () {{
@@ -390,15 +369,15 @@ def build() -> None:
 """, absolute=True)
 
     # Small files
-    (ROOT / "favicon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#f2b84b"/><path d="M6 16.5l1.2-7 3.3 3.2L12 7.5l1.5 5.2 3.3-3.2 1.2 7z" fill="#131209"/></svg>\n', newline="\n")
+    (ROOT / "favicon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#f59e0b"/><path d="M6 16.5l1.2-7 3.3 3.2L12 7.5l1.5 5.2 3.3-3.2 1.2 7z" fill="#131209"/></svg>\n', newline="\n")
     (ROOT / "site.webmanifest").write_text(json.dumps({"name": SITE["name"], "short_name": "PLE Guide", "start_url": SITE["base"], "display": "standalone",
-                                                      "background_color": "#000000", "theme_color": "#000000",
+                                                      "background_color": "#090a0f", "theme_color": "#090a0f",
                                                       "icons": [{"src": "favicon.svg", "sizes": "any", "type": "image/svg+xml"}]}, indent=1) + "\n", newline="\n")
-    paths = ["", "rumble/", "leaderboard/", "how-it-works/"] + [s + "/" for s, _, _ in SOON] + ["legal/"]
+    paths = [""] + [x["slug"] + "/" for x in EVENTS] + ["leaderboard/", "how-it-works/", "legal/"]
     urls = "".join(f"<url><loc>{SITE['url']}{p}</loc></url>" for p in paths)
     (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n', newline="\n")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE['url']}sitemap.xml\n", newline="\n")
-    print(f"built {len(paths) + 1} pages")
+    print(f"built {len(paths) + 1} pages from {len(EVENTS)} show files")
 
 
 if __name__ == "__main__":

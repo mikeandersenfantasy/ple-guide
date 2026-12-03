@@ -17,7 +17,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "/ple-guide/"
 PAGES = ["", "rumble/", "leaderboard/", "how-it-works/", "elimination-chamber/", "wrestlemania/", "money-in-the-bank/", "summerslam/", "survivor-series/", "legal/", "404.html"]
-SIZES = {"desktop": (1280, 800), "phone": (390, 844)}
+SIZES = {"desktop": (1440, 900), "phone": (375, 812)}
 SHOTS = os.environ.get("SHOTS")
 
 

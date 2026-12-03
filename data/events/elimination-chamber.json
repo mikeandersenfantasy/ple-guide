@@ -1,0 +1,66 @@
+{
+ "order": 2,
+ "id": "elimination-chamber",
+ "name": "Elimination Chamber",
+ "status": "upcoming",
+ "icon": "cube",
+ "format": "Pod Entry Order, Eliminations & Chamber Survivors",
+ "blurb": "Call who starts, who leaves each pod and when, and who survives the Chamber.",
+ "rules": [
+  "Place all six entrants in the order they enter each Chamber match.",
+  "Pick the winner, the first one eliminated and who gets the most eliminations.",
+  "Pick the final two left standing."
+ ],
+ "sections": [
+  {
+   "id": "mens",
+   "type": "ordered",
+   "label": "Men's Chamber entry order",
+   "size": 6
+  },
+  {
+   "id": "womens",
+   "type": "ordered",
+   "label": "Women's Chamber entry order",
+   "size": 6
+  },
+  {
+   "id": "bonus",
+   "type": "props",
+   "label": "Chamber picks",
+   "groups": [
+    {
+     "id": "mens",
+     "label": "Men's Chamber picks",
+     "optionsFrom": "mens"
+    },
+    {
+     "id": "womens",
+     "label": "Women's Chamber picks",
+     "optionsFrom": "womens"
+    }
+   ],
+   "questions": [
+    {
+     "id": "winner",
+     "label": "Winner"
+    },
+    {
+     "id": "firstout",
+     "label": "First one eliminated"
+    },
+    {
+     "id": "elims",
+     "label": "Most eliminations"
+    },
+    {
+     "id": "final2",
+     "label": "Other survivor in the final two"
+    }
+   ]
+  }
+ ],
+ "slug": "elimination-chamber",
+ "key": "elimination-chamber",
+ "note": "Planned format. It may change before the game opens."
+}

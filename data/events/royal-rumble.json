@@ -1,0 +1,102 @@
+{
+ "order": 1,
+ "id": "royal-rumble",
+ "slug": "rumble",
+ "key": "rr2027",
+ "name": "Royal Rumble",
+ "edition": "Royal Rumble 2027",
+ "status": "open",
+ "icon": "crown",
+ "date": "2027-02-06",
+ "dateText": "Saturday, February 6, 2027",
+ "eyebrow": "Royal Rumble 2027 · Feb 6, 2027 · Glendale, AZ",
+ "venue": "State Farm Stadium",
+ "city": "Glendale, Arizona",
+ "format": "30-Entrant Order + 7 Prop Picks",
+ "blurb": "Call the entry order for both 30 person matches, then make your bonus picks.",
+ "scoring": "rumble",
+ "eventUrl": "data/rr-2027/event.json",
+ "resultsUrl": "data/rr-2027/results.json",
+ "sections": [
+  {
+   "id": "mens",
+   "type": "ordered",
+   "label": "Men's Rumble",
+   "short": "Men's",
+   "size": 30
+  },
+  {
+   "id": "womens",
+   "type": "ordered",
+   "label": "Women's Rumble",
+   "short": "Women's",
+   "size": 30
+  },
+  {
+   "id": "bonus",
+   "type": "props",
+   "label": "Bonus picks",
+   "short": "Bonus",
+   "groups": [
+    {
+     "id": "mens",
+     "label": "Men's Rumble bonus picks",
+     "optionsFrom": "mens"
+    },
+    {
+     "id": "womens",
+     "label": "Women's Rumble bonus picks",
+     "optionsFrom": "womens"
+    }
+   ],
+   "questions": [
+    {
+     "id": "winner",
+     "label": "Winner",
+     "points": 20
+    },
+    {
+     "id": "runnerup",
+     "label": "Runner up",
+     "points": 10
+    },
+    {
+     "id": "final4a",
+     "label": "Final four pick 1",
+     "points": 5
+    },
+    {
+     "id": "final4b",
+     "label": "Final four pick 2",
+     "points": 5
+    },
+    {
+     "id": "elims",
+     "label": "Most eliminations",
+     "points": 10
+    },
+    {
+     "id": "longest",
+     "label": "Iron Man (longest time)",
+     "points": 10
+    },
+    {
+     "id": "shortest",
+     "label": "Santino (shortest time)",
+     "points": 10
+    },
+    {
+     "id": "firstout",
+     "label": "First one out",
+     "points": 10
+    },
+    {
+     "id": "minutes",
+     "label": "Tiebreaker: match length in minutes",
+     "type": "number",
+     "placeholder": "For example 62"
+    }
+   ]
+  }
+ ]
+}

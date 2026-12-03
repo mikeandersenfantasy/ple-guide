@@ -1,0 +1,31 @@
+{
+ "order": 5,
+ "id": "summerslam",
+ "name": "SummerSlam",
+ "status": "upcoming",
+ "icon": "sun",
+ "format": "Biggest Party of the Summer Full Card Confidence Picks",
+ "blurb": "Pick every match and put more points on the ones you are sure about.",
+ "rules": [
+  "Pick a winner for every match on the card.",
+  "Give each pick confidence points. Your surest pick gets the most.",
+  "You score the confidence points for every pick you get right."
+ ],
+ "sections": [
+  {
+   "id": "night1",
+   "type": "matches",
+   "label": "Night 1 match card",
+   "confidence": 10
+  },
+  {
+   "id": "night2",
+   "type": "matches",
+   "label": "Night 2 match card",
+   "confidence": 10
+  }
+ ],
+ "slug": "summerslam",
+ "key": "summerslam",
+ "note": "Planned format. It may change before the game opens."
+}

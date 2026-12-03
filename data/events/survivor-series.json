@@ -1,0 +1,57 @@
+{
+ "order": 6,
+ "id": "survivor-series",
+ "name": "Survivor Series",
+ "status": "upcoming",
+ "icon": "shield-chevron",
+ "format": "WarGames Entry Advantage, First Blood & Cage Survival",
+ "blurb": "Call which team gets the advantage, who walks in first and who survives the cage.",
+ "rules": [
+  "Pick which team wins the entry advantage in each WarGames match.",
+  "Call who enters the cage first and who gets the win.",
+  "Pick a winner for the rest of the card."
+ ],
+ "sections": [
+  {
+   "id": "bonus",
+   "type": "props",
+   "label": "WarGames picks",
+   "groups": [
+    {
+     "id": "mens",
+     "label": "Men's WarGames"
+    },
+    {
+     "id": "womens",
+     "label": "Women's WarGames"
+    }
+   ],
+   "questions": [
+    {
+     "id": "advantage",
+     "label": "Team with the entry advantage"
+    },
+    {
+     "id": "first",
+     "label": "First one in the cage"
+    },
+    {
+     "id": "winner",
+     "label": "Winning team"
+    },
+    {
+     "id": "fall",
+     "label": "Who gets the win"
+    }
+   ]
+  },
+  {
+   "id": "card",
+   "type": "matches",
+   "label": "Match card"
+  }
+ ],
+ "slug": "survivor-series",
+ "key": "survivor-series",
+ "note": "Planned format. It may change before the game opens."
+}

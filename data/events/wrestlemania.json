@@ -1,0 +1,56 @@
+{
+ "order": 3,
+ "id": "wrestlemania",
+ "name": "WrestleMania",
+ "status": "upcoming",
+ "icon": "star",
+ "format": "2-Night Match Card, Title Changes & Main Event Props",
+ "blurb": "Pick every match on both nights, then call the title changes and the main events.",
+ "rules": [
+  "Pick a winner for every match on Night 1 and Night 2.",
+  "Call how many titles change hands across both nights.",
+  "Pick both main event winners."
+ ],
+ "sections": [
+  {
+   "id": "night1",
+   "type": "matches",
+   "label": "Night 1 match card"
+  },
+  {
+   "id": "night2",
+   "type": "matches",
+   "label": "Night 2 match card"
+  },
+  {
+   "id": "bonus",
+   "type": "props",
+   "label": "WrestleMania props",
+   "questions": [
+    {
+     "id": "titles",
+     "label": "Title changes across both nights",
+     "options": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5 or more"
+     ]
+    },
+    {
+     "id": "main1",
+     "label": "Night 1 main event winner"
+    },
+    {
+     "id": "main2",
+     "label": "Night 2 main event winner"
+    }
+   ]
+  }
+ ],
+ "slug": "wrestlemania",
+ "key": "wrestlemania",
+ "note": "Planned format. It may change before the game opens."
+}
