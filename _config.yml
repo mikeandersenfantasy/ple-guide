@@ -1,0 +1,2 @@
+# GitHub Pages: keep working files off the live site. Folders that start with _ are never published.
+exclude: [tests, tools, CLAUDE.md, README.md]

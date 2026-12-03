@@ -1,196 +1,160 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WWE PLE Guide — Family Fan Hub</title>
-<meta name="description" content="A family fan guide for WWE Premium Live Events. Match cards, predictions, wrestler profiles and more.">
-<meta property="og:title" content="WWE PLE Guide — Family Fan Hub">
-<meta property="og:description" content="A family fan guide for WWE Premium Live Events. Match cards, predictions, wrestler profiles and more.">
-<meta property="og:url" content="https://mikeandersenfantasy.github.io/ple-guide/">
-<meta property="og:type" content="website">
-<link rel="stylesheet" href="css/styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WWE PLE Guide: free picks games for WWE&#x27;s biggest shows</title>
+<meta name="description" content="Free prediction games for WWE premium live events. Fill in a Royal Rumble scorecard for the men&#x27;s and women&#x27;s matches and see how you stack up.">
 <link rel="canonical" href="https://mikeandersenfantasy.github.io/ple-guide/">
-<script>
-  // Redirect any stale visit to the old repo path to the new site
-  (function() {
-    var p = window.location.pathname;
-    if (p.indexOf('/wrestlemania-42-guide/') !== -1) {
-      var rest = p.split('/wrestlemania-42-guide/')[1] || '';
-      window.location.replace('https://mikeandersenfantasy.github.io/ple-guide/' + rest + window.location.search + window.location.hash);
-    }
-  })();
-</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WWE PLE Guide">
+<meta property="og:title" content="WWE PLE Guide: free picks games for WWE&#x27;s biggest shows">
+<meta property="og:description" content="Free prediction games for WWE premium live events. Fill in a Royal Rumble scorecard for the men&#x27;s and women&#x27;s matches and see how you stack up.">
+<meta property="og:url" content="https://mikeandersenfantasy.github.io/ple-guide/">
+<meta property="og:image" content="https://mikeandersenfantasy.github.io/ple-guide/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"WWE PLE Guide","url":"https://mikeandersenfantasy.github.io/ple-guide/"}</script>
+<script>document.documentElement.className = "js";</script>
 </head>
 <body>
+<a class="skip button-sm" href="#main">Skip to content</a>
+<header>
+  <nav class="nav" aria-label="Main">
+    <a class="brand heading-6" href="./" aria-label="WWE PLE Guide home"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#f2b84b"/><path d="M6 16.5l1.2-7 3.3 3.2L12 7.5l1.5 5.2 3.3-3.2 1.2 7z" fill="#131209"/></svg><span>PLE Guide</span></a>
+    <div class="nav-links"><a class="title-4" href="rumble/">Royal Rumble</a><a class="title-4" href="./#games">Games</a><a class="title-4" href="leaderboard/">Leaderboard</a><a class="title-4" href="how-it-works/">How it works</a></div>
+    <a class="btn button-sm" href="rumble/">Fill in your card</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+  </nav>
+  <div class="menu" id="menu"><a class="heading-4" href="rumble/">Royal Rumble</a><a class="heading-4" href="./#games">Games</a><a class="heading-4" href="leaderboard/">Leaderboard</a><a class="heading-4" href="how-it-works/">How it works</a><a class="heading-4" href="legal/">Legal</a></div>
+</header>
+<main id="main">
 
-<!-- NAV -->
-<nav class="nav">
-  <div class="nav-inner">
-    <a href="./" class="nav-logo"><span style="letter-spacing:1px">WWE</span> <span style="color:#D4A83C">PLE</span> <span style="color:#D4A83C">Guide</span></a>
-    <div class="nav-links">
-      <a href="./">Home</a>
-      <span class="nav-item--dropdown"><a href="events/">Events</a>
-        <div class="nav-dropdown">
-          <a href="events/wrestlemania/">WrestleMania</a>
-          <a href="events/backlash/">Backlash</a>
-          <a href="events/royal-rumble/">Royal Rumble</a>
-        </div>
-      </span>
-      <a href="matches/">Matches</a>
-      <a href="wrestlers/">Wrestlers</a>
-      <a href="picks/leaderboard/">Leaderboard</a>
-      <a href="picks/">Picks</a>
-      <a href="legal/">Legal</a>
-    </div>
-    <button class="hamburger" aria-label="Menu">&#9776;</button>
-  </div>
-</nav>
-
-<!-- HERO: Next event -->
-<section class="hero hero--evergreen hero--tampa">
-  <div class="hero-label">Next Event</div>
-  <h1 id="next-event-name">Backlash 2026</h1>
-  <p class="hero-sub" id="next-event-subtitle">One Night Only</p>
-  <p class="hero-event-meta" id="next-event-location">May 9, 2026 · Tampa, Florida · Benchmark International Arena</p>
-  <div id="next-event-status-badge" style="display:inline-block;font-size:0.7rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;padding:4px 12px;border-radius:4px;background:rgba(212,168,60,0.15);color:#D4A83C;border:1px solid rgba(212,168,60,0.3);margin:8px 0 16px">Upcoming</div>
-  <div id="hero-tagline"></div>
-
-  <div class="countdown" id="countdown">
-    <div class="countdown-item"><span class="num" id="cd-days">--</span><span class="unit">Days</span></div>
-    <div class="countdown-item"><span class="num" id="cd-hours">--</span><span class="unit">Hours</span></div>
-    <div class="countdown-item"><span class="num" id="cd-mins">--</span><span class="unit">Mins</span></div>
-    <div class="countdown-item"><span class="num" id="cd-secs">--</span><span class="unit">Secs</span></div>
-  </div>
-
-  <div id="hero-event-complete" style="display:none;font-size:1.4rem;font-weight:900;color:var(--wm-gold);letter-spacing:0.1em;margin:20px 0">EVENT COMPLETE</div>
-
-  <a href="events/backlash/backlash-2026/" class="btn btn-gold" id="next-event-btn">View Event &rarr;</a>
-</section>
-
-<!-- LAST EVENT RECAP -->
-<section class="section past-events-section">
-  <div class="inner">
-    <div class="text-center" style="margin-bottom:10px">
-      <div class="section-label">Last Event</div>
-      <h2 class="section-title">Most Recent PLE</h2>
-      <p class="section-subtitle mx-auto">Family pick champion + a one-tap link to the full season standings.</p>
-    </div>
-    <div class="last-event-recap" id="last-event-recap" hidden>
-      <div>
-        <div class="recap-label">Last Event &middot; Family Pick Champion</div>
-        <div class="recap-event" id="recap-event-name">--</div>
-        <div class="recap-meta" id="recap-event-meta"></div>
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <p class="caption-3 accent hero-date"><span>Royal Rumble 2027</span><span class="pill caption-3" data-days-to="2027-02-06">Saturday, February 6, 2027</span></p>
+      <h1 class="heading-1 hero-title">Thirty entrants. One ring.<br>Call it before the bell.</h1>
+      <p class="body-3 hero-sub">Free picks games for WWE's biggest shows. Start with the Royal Rumble: place all 30 entrants for the men's and women's matches, make your bonus picks, and see who in your group called it best.</p>
+      <div class="hero-actions">
+        <a class="btn big button-lg" href="rumble/">Fill in your card <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a>
+        <a class="btn ghost big button-lg" href="how-it-works/">How scoring works</a>
       </div>
-      <div class="recap-spacer"></div>
-      <div class="recap-winner" id="recap-winner-pill" hidden>
-        <span class="recap-winner-medal">&#x1F947;</span>
-        <div>
-          <div class="recap-winner-name" id="recap-winner-name">--</div>
-          <div class="recap-winner-stats" id="recap-winner-stats"></div>
-        </div>
-      </div>
-      <div class="recap-cta">
-        <a class="btn btn-gold" id="recap-cta" href="picks/leaderboard/">View season leaderboard &rarr;</a>
-      </div>
+      <ul class="hero-proof caption-1">
+        <li><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg>Free to play, no prizes</li>
+        <li><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg>Men's and women's matches</li>
+        <li><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg>Picks stay hidden until the bell</li>
+      </ul>
     </div>
+    <div class="hero-art"><svg viewBox="0 0 1200 460" role="img" aria-label="Spotlights sweep over a wrestling ring while entry numbers 1, 2, 29 and 30 float beside it">
+  <rect width="1200" height="460" fill="#131209"/>
+  <g fill="#f2b84b"><circle class="twinkle " cx="90" cy="70" r="3"/><circle class="twinkle b" cx="210" cy="130" r="2"/><circle class="twinkle c" cx="330" cy="54" r="2"/><circle class="twinkle b" cx="880" cy="60" r="3"/><circle class="twinkle " cx="1010" cy="120" r="2"/><circle class="twinkle c" cx="1120" cy="72" r="2"/><circle class="twinkle c" cx="450" cy="110" r="2"/><circle class="twinkle " cx="760" cy="130" r="2"/></g>
+  <g fill="#1f1f1f"><rect x="-6" y="250" width="34" height="60" rx="17"/><rect x="35" y="257" width="34" height="60" rx="17"/><rect x="76" y="264" width="34" height="60" rx="17"/><rect x="117" y="250" width="34" height="60" rx="17"/><rect x="158" y="257" width="34" height="60" rx="17"/><rect x="199" y="264" width="34" height="60" rx="17"/><rect x="240" y="250" width="34" height="60" rx="17"/><rect x="281" y="257" width="34" height="60" rx="17"/><rect x="322" y="264" width="34" height="60" rx="17"/><rect x="363" y="250" width="34" height="60" rx="17"/><rect x="404" y="257" width="34" height="60" rx="17"/><rect x="445" y="264" width="34" height="60" rx="17"/><rect x="486" y="250" width="34" height="60" rx="17"/><rect x="527" y="257" width="34" height="60" rx="17"/><rect x="568" y="264" width="34" height="60" rx="17"/><rect x="609" y="250" width="34" height="60" rx="17"/><rect x="650" y="257" width="34" height="60" rx="17"/><rect x="691" y="264" width="34" height="60" rx="17"/><rect x="732" y="250" width="34" height="60" rx="17"/><rect x="773" y="257" width="34" height="60" rx="17"/><rect x="814" y="264" width="34" height="60" rx="17"/><rect x="855" y="250" width="34" height="60" rx="17"/><rect x="896" y="257" width="34" height="60" rx="17"/><rect x="937" y="264" width="34" height="60" rx="17"/><rect x="978" y="250" width="34" height="60" rx="17"/><rect x="1019" y="257" width="34" height="60" rx="17"/><rect x="1060" y="264" width="34" height="60" rx="17"/><rect x="1101" y="250" width="34" height="60" rx="17"/><rect x="1142" y="257" width="34" height="60" rx="17"/><rect x="1183" y="264" width="34" height="60" rx="17"/></g>
+  <rect y="300" width="1200" height="160" fill="#181818"/>
+  <rect y="296" width="1200" height="4" fill="#272727"/>
+  <polygon class="beam" points="600,40 380,460 620,460" fill="#f2b84b" opacity="0.14"/>
+  <polygon class="beam two" points="600,40 600,460 800,460" fill="#ffffff" opacity="0.06"/>
+  <rect x="0" y="20" width="1200" height="10" fill="#272727"/>
+  <rect x="570" y="20" width="60" height="34" rx="6" fill="#313131"/>
+  <circle cx="600" cy="50" r="10" fill="#f2b84b"/>
+  <rect x="336" y="272" width="16" height="112" rx="5" fill="#3a3a3a"/><rect x="333" y="284" width="22" height="64" rx="6" fill="#f2b84b"/><rect x="848" y="272" width="16" height="112" rx="5" fill="#3a3a3a"/><rect x="845" y="284" width="22" height="64" rx="6" fill="#f2b84b"/><path d="M352 292H848" stroke="#f2b84b" stroke-width="5" stroke-linecap="round"/><path d="M352 316H848" stroke="#d9d9d9" stroke-width="5" stroke-linecap="round"/><path d="M352 340H848" stroke="#f2b84b" stroke-width="5" stroke-linecap="round"/>
+  <rect x="316" y="372" width="568" height="18" rx="4" fill="#3a3a3a"/>
+  <rect x="330" y="390" width="540" height="70" fill="#1f1f1f"/>
+  <rect x="330" y="390" width="540" height="6" fill="#272727"/>
+  <g class="float "><rect x="96" y="150" width="72" height="72" rx="14" fill="#272727" stroke="#3a3a3a" stroke-width="1.5"/><text x="132" y="197" text-anchor="middle" font-family="Geist, system-ui, sans-serif" font-size="30" font-weight="600" fill="#a3a3a3">1</text></g><g class="float b"><rect x="204" y="196" width="72" height="72" rx="14" fill="#272727" stroke="#3a3a3a" stroke-width="1.5"/><text x="240" y="243" text-anchor="middle" font-family="Geist, system-ui, sans-serif" font-size="30" font-weight="600" fill="#a3a3a3">2</text></g><g class="float c"><rect x="952" y="196" width="72" height="72" rx="14" fill="#272727" stroke="#3a3a3a" stroke-width="1.5"/><text x="988" y="243" text-anchor="middle" font-family="Geist, system-ui, sans-serif" font-size="30" font-weight="600" fill="#a3a3a3">29</text></g><g class="float b"><rect x="1040" y="144" width="72" height="72" rx="14" fill="#f2b84b" stroke="#f2b84b" stroke-width="3"/><text x="1076" y="191" text-anchor="middle" font-family="Geist, system-ui, sans-serif" font-size="30" font-weight="600" fill="#131209">30</text></g>
+</svg></div>
   </div>
 </section>
 
-<!-- GLOSSARY -->
-<section class="section section--gray" id="glossary">
-  <div class="inner">
-    <div class="text-center" style="margin-bottom:40px">
-      <div class="section-label">Learn the Lingo</div>
-      <h2 class="section-title">Wrestling Glossary</h2>
-      <p class="section-subtitle mx-auto">Common terms you'll hear during the show, explained in plain English.</p>
+<section class="tagline">
+  <div class="wrap">
+    <p class="heading-2" data-tagline>Anyone can pick a winner. Calling who walks out at number 30 is the real game.</p>
+  </div>
+</section>
+
+<section class="section" id="games">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2 class="heading-2">The games</h2>
+      <p class="body-3 muted">One game per show. The Royal Rumble is open now and the rest are on the way.</p>
     </div>
-    <div class="glossary-grid">
-      <div class="glossary-item"><dt>Face (Babyface)</dt><dd>The good guy / hero. The wrestler the crowd is supposed to cheer for.</dd></div>
-      <div class="glossary-item"><dt>Heel</dt><dd>The bad guy / villain. They cheat, talk trash, and try to make you hate them.</dd></div>
-      <div class="glossary-item"><dt>Turn</dt><dd>When a wrestler switches from face to heel (or vice versa). A "heel turn" is one of the most dramatic moments in wrestling.</dd></div>
-      <div class="glossary-item"><dt>Finisher</dt><dd>A wrestler's signature finishing move -- the big one that usually ends the match. Examples: RKO, Spear, GTS.</dd></div>
-      <div class="glossary-item"><dt>Pin / Pinfall</dt><dd>The most common way to win. Hold your opponent's shoulders to the mat while the ref counts 1-2-3.</dd></div>
-      <div class="glossary-item"><dt>Submission</dt><dd>A hold or lock that causes so much pain the opponent "taps out" (taps the mat to give up).</dd></div>
-      <div class="glossary-item"><dt>Kickout</dt><dd>When a wrestler breaks free from a pin before the 3-count. A "kickout at 2" is dramatic and keeps the match going.</dd></div>
-      <div class="glossary-item"><dt>Promo</dt><dd>A speech or interview. When a wrestler talks on the mic to hype up a match or trash talk their opponent.</dd></div>
-      <div class="glossary-item"><dt>Kayfabe</dt><dd>The tradition of treating the scripted storylines as "real." When fans and wrestlers stay in character.</dd></div>
-      <div class="glossary-item"><dt>Pop</dt><dd>The explosive crowd reaction when something exciting happens -- like a surprise entrance or a big move.</dd></div>
-      <div class="glossary-item"><dt>Heat</dt><dd>Negative crowd reaction (booing). Heels WANT heat -- it means they're doing their job well.</dd></div>
-      <div class="glossary-item"><dt>Over</dt><dd>When a wrestler is super popular with the crowd. "She's really over" = the crowd loves her.</dd></div>
-      <div class="glossary-item"><dt>Stable / Faction</dt><dd>A group of wrestlers who team up. Examples at WM42: The Bloodline, The Judgment Day.</dd></div>
-      <div class="glossary-item"><dt>Spot</dt><dd>A planned move or sequence in a match, especially a big dramatic moment.</dd></div>
-      <div class="glossary-item"><dt>Sell</dt><dd>When a wrestler acts hurt from a move to make it look realistic. Good selling = great drama.</dd></div>
-      <div class="glossary-item"><dt>Bump</dt><dd>Taking a fall or hit. "Taking a big bump" means getting slammed hard.</dd></div>
-      <div class="glossary-item"><dt>Putting Someone Over</dt><dd>Losing to make your opponent look good. Veterans "put over" rising stars to build them up.</dd></div>
-      <div class="glossary-item"><dt>Near Fall</dt><dd>When the ref counts 1-2 and everyone GASPS thinking the match is over, but the wrestler kicks out at the last second.</dd></div>
-      <div class="glossary-item"><dt>Hot Tag</dt><dd>In a tag team match, when the exhausted wrestler finally tags in their fresh partner. The crowd erupts.</dd></div>
-      <div class="glossary-item"><dt>Unsanctioned Match</dt><dd>A match with NO rules at all. No disqualifications, no countouts -- chairs, tables, anything goes. WWE says they don't "officially" sanction it because it's too dangerous.</dd></div>
-      <div class="glossary-item"><dt>Ladder Match</dt><dd>The title belt hangs above the ring. The only way to win is to climb a ladder and grab it. No pins, no submissions -- just chaos, high spots, and insane risks.</dd></div>
-      <div class="glossary-item"><dt>Fatal 4-Way</dt><dd>Four competitors (or teams) compete at the same time. The first one to score a pin or submission wins. No disqualifications, non-stop action.</dd></div>
-      <div class="glossary-item"><dt>Tag Team Match</dt><dd>Teams of 2 or 3 wrestlers. Only one person per team is "legal" in the ring at a time -- partners stand on the apron and "tag in" by slapping hands. A Six-Man Tag has 3 per side.</dd></div>
+    <div class="grid three">
+      <a class="card reveal" href="rumble/">
+        <div class="card-top"><span class="icon-tile"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M248,80a28,28,0,1,0-51.12,15.77l-26.79,33L146,73.4a28,28,0,1,0-36.06,0L85.91,128.74l-26.79-33a28,28,0,1,0-26.6,12L47,194.63A16,16,0,0,0,62.78,208H193.22A16,16,0,0,0,209,194.63l14.47-86.85A28,28,0,0,0,248,80ZM128,40a12,12,0,1,1-12,12A12,12,0,0,1,128,40ZM24,80A12,12,0,1,1,36,92,12,12,0,0,1,24,80ZM193.22,192H62.78L48.86,108.52,81.79,149A8,8,0,0,0,88,152a7.83,7.83,0,0,0,1.08-.07,8,8,0,0,0,6.26-4.74l29.3-67.4a27,27,0,0,0,6.72,0l29.3,67.4a8,8,0,0,0,6.26,4.74A7.83,7.83,0,0,0,168,152a8,8,0,0,0,6.21-3l32.93-40.52ZM220,92a12,12,0,1,1,12-12A12,12,0,0,1,220,92Z"/></svg></span><span class="pill live caption-3">Open now</span></div>
+        <h3 class="heading-6">Royal Rumble</h3>
+        <p class="body-6 muted">Call the entry order for both 30 person matches, then make your bonus picks. Saturday, February 6, 2027.</p>
+      </a>
+      <a class="card off reveal" href="elimination-chamber/">
+        <div class="card-top"><span class="icon-tile"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M223.68,66.15,135.68,18h0a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,32h0l80.34,44L128,120,47.66,76ZM40,90l80,43.78v85.79L40,175.82Zm96,129.57V133.82L216,90v85.78Z"/></svg></span><span class="pill caption-3">In the works</span></div>
+        <h3 class="heading-6">Elimination Chamber</h3>
+        <p class="body-6 muted">A picks game for this show is being built.</p>
+      </a>
+      <a class="card off reveal" href="wrestlemania/">
+        <div class="card-top"><span class="icon-tile"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M239.18,97.26A16.38,16.38,0,0,0,224.92,86l-59-4.76L143.14,26.15a16.36,16.36,0,0,0-30.27,0L90.11,81.23,31.08,86a16.46,16.46,0,0,0-9.37,28.86l45,38.83L53,211.75a16.38,16.38,0,0,0,24.5,17.82L128,198.49l50.53,31.08A16.4,16.4,0,0,0,203,211.75l-13.76-58.07,45-38.83A16.43,16.43,0,0,0,239.18,97.26Zm-15.34,5.47-48.7,42a8,8,0,0,0-2.56,7.91l14.88,62.8a.37.37,0,0,1-.17.48c-.18.14-.23.11-.38,0l-54.72-33.65a8,8,0,0,0-8.38,0L69.09,215.94c-.15.09-.19.12-.38,0a.37.37,0,0,1-.17-.48l14.88-62.8a8,8,0,0,0-2.56-7.91l-48.7-42c-.12-.1-.23-.19-.13-.5s.18-.27.33-.29l63.92-5.16A8,8,0,0,0,103,91.86l24.62-59.61c.08-.17.11-.25.35-.25s.27.08.35.25L153,91.86a8,8,0,0,0,6.75,4.92l63.92,5.16c.15,0,.24,0,.33.29S224,102.63,223.84,102.73Z"/></svg></span><span class="pill caption-3">In the works</span></div>
+        <h3 class="heading-6">WrestleMania</h3>
+        <p class="body-6 muted">A picks game for this show is being built.</p>
+      </a>
+      <a class="card off reveal" href="money-in-the-bank/">
+        <div class="card-top"><span class="icon-tile"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,56H176V48a24,24,0,0,0-24-24H104A24,24,0,0,0,80,48v8H40A16,16,0,0,0,24,72V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V72A16,16,0,0,0,216,56ZM96,48a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96ZM216,72v41.61A184,184,0,0,1,128,136a184.07,184.07,0,0,1-88-22.38V72Zm0,128H40V131.64A200.19,200.19,0,0,0,128,152a200.25,200.25,0,0,0,88-20.37V200ZM104,112a8,8,0,0,1,8-8h32a8,8,0,0,1,0,16H112A8,8,0,0,1,104,112Z"/></svg></span><span class="pill caption-3">In the works</span></div>
+        <h3 class="heading-6">Money in the Bank</h3>
+        <p class="body-6 muted">A picks game for this show is being built.</p>
+      </a>
+      <a class="card off reveal" href="summerslam/">
+        <div class="card-top"><span class="icon-tile"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></svg></span><span class="pill caption-3">In the works</span></div>
+        <h3 class="heading-6">SummerSlam</h3>
+        <p class="body-6 muted">A picks game for this show is being built.</p>
+      </a>
+      <a class="card off reveal" href="survivor-series/">
+        <div class="card-top"><span class="icon-tile"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40ZM167.4,201.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81,111.82,111.82,0,0,1-24.51-27.64L128,129.77l63.43,44.4A111.56,111.56,0,0,1,167.4,201.42ZM208,112q0,26.31-9.14,47.84l-66.27-46.39a8,8,0,0,0-9.18,0L57.13,159.84C51.06,145.52,48,129.54,48,112l0-56,160,0Z"/></svg></span><span class="pill caption-3">In the works</span></div>
+        <h3 class="heading-6">Survivor Series</h3>
+        <p class="body-6 muted">A picks game for this show is being built.</p>
+      </a>
     </div>
   </div>
 </section>
 
-<!-- FOOTER -->
+<section class="section" id="how">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2 class="heading-2">How the Rumble game works</h2>
+    </div>
+    <div class="grid three">
+      <div class="card reveal"><span class="icon-tile"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H104a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM104,72H216a8,8,0,0,0,0-16H104a8,8,0,0,0,0,16ZM216,184H104a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16ZM43.58,55.16,48,52.94V104a8,8,0,0,0,16,0V40a8,8,0,0,0-11.58-7.16l-16,8a8,8,0,0,0,7.16,14.32ZM79.77,156.72a23.73,23.73,0,0,0-9.6-15.95,24.86,24.86,0,0,0-34.11,4.7,23.63,23.63,0,0,0-3.57,6.46,8,8,0,1,0,15,5.47,7.84,7.84,0,0,1,1.18-2.13,8.76,8.76,0,0,1,12-1.59A7.91,7.91,0,0,1,63.93,159a7.64,7.64,0,0,1-1.57,5.78,1,1,0,0,0-.08.11L33.59,203.21A8,8,0,0,0,40,216H72a8,8,0,0,0,0-16H56l19.08-25.53A23.47,23.47,0,0,0,79.77,156.72Z"/></svg></span><h3 class="heading-6"><span class="step-num">1.</span> Place 30 names</h3><p class="body-6 muted">Put every announced entrant on your card, then fill the open spots with your surprise picks.</p></div>
+      <div class="card reveal"><span class="icon-tile"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M232,64H208V48a8,8,0,0,0-8-8H56a8,8,0,0,0-8,8V64H24A16,16,0,0,0,8,80V96a40,40,0,0,0,40,40h3.65A80.13,80.13,0,0,0,120,191.61V216H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16H136V191.58c31.94-3.23,58.44-25.64,68.08-55.58H208a40,40,0,0,0,40-40V80A16,16,0,0,0,232,64ZM48,120A24,24,0,0,1,24,96V80H48v32q0,4,.39,8Zm144-8.9c0,35.52-29,64.64-64,64.9a64,64,0,0,1-64-64V56H192ZM232,96a24,24,0,0,1-24,24h-.5a81.81,81.81,0,0,0,.5-8.9V80h24Z"/></svg></span><h3 class="heading-6"><span class="step-num">2.</span> Make your bonus picks</h3><p class="body-6 muted">Winner, runner up, final four, most eliminations, longest and shortest time, and first one out.</p></div>
+      <div class="card reveal"><span class="icon-tile"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M248,128a87.34,87.34,0,0,1-17.6,52.81,8,8,0,1,1-12.8-9.62A71.34,71.34,0,0,0,232,128a72,72,0,0,0-144,0,8,8,0,0,1-16,0,88,88,0,0,1,3.29-23.88C74.2,104,73.1,104,72,104a48,48,0,0,0,0,96H96a8,8,0,0,1,0,16H72A64,64,0,1,1,81.29,88.68,88,88,0,0,1,248,128Zm-69.66,42.34L160,188.69V128a8,8,0,0,0-16,0v60.69l-18.34-18.35a8,8,0,0,0-11.32,11.32l32,32a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Z"/></svg></span><h3 class="heading-6"><span class="step-num">3.</span> Results come in</h3><p class="body-6 muted">After the show the results are pulled in and every card is scored the same way.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <h2 class="heading-3">Your card takes a few minutes.</h2>
+      <p class="body-3 muted">Saturday, February 6, 2027 · State Farm Stadium, Glendale, Arizona.</p>
+      <a class="btn big button-lg" href="rumble/">Fill in your card <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a>
+    </div>
+  </div>
+</section>
+
+</main>
 <footer class="footer">
-  <p>Made with <span class="heart">&#10084;</span> for the family &bull; WWE PLE Guide &bull; Last updated April 2026</p>
-  <p>Data sourced from <a href="https://www.wwe.com" target="_blank" rel="noopener">WWE.com</a> and wrestling news outlets.</p>
+  <div class="wrap">
+    <div class="footer-grid">
+      <a class="brand heading-6" href="./"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#f2b84b"/><path d="M6 16.5l1.2-7 3.3 3.2L12 7.5l1.5 5.2 3.3-3.2 1.2 7z" fill="#131209"/></svg><span>PLE Guide</span></a>
+      <nav aria-label="Footer">
+        <a class="body-6" href="rumble/">Royal Rumble</a>
+        <a class="body-6" href="leaderboard/">Leaderboard</a>
+        <a class="body-6" href="how-it-works/">How it works</a>
+        <a class="body-6" href="legal/">Legal</a>
+      </nav>
+    </div>
+    <p class="fine caption-2">Unofficial fan project. Not affiliated with WWE. Free to play, no prizes. &copy; <span data-year>2026</span> WWE PLE Guide.</p>
+  </div>
 </footer>
-
-<button class="scroll-top" id="scrollTop">&#8593;</button>
-<script src="js/main.js"></script>
-<script src="js/picks-api.js"></script>
-<script src="js/events/registry.js"></script>
-<script>
-// Homepage Last Event Recap — pulls the most recent completed event's
-// leaderboard from the shared API and shows the family champion + score.
-(function() {
-  if (typeof getMostRecentCompletedEvent !== 'function') return;
-  var ev = getMostRecentCompletedEvent();
-  if (!ev) return;
-  var box = document.getElementById('last-event-recap');
-  if (!box) return;
-  var nameEl = document.getElementById('recap-event-name');
-  var metaEl = document.getElementById('recap-event-meta');
-  var winnerPill = document.getElementById('recap-winner-pill');
-  var winnerName = document.getElementById('recap-winner-name');
-  var winnerStats = document.getElementById('recap-winner-stats');
-  var ctaEl = document.getElementById('recap-cta');
-
-  if (nameEl) nameEl.textContent = ev.name;
-  var dateStr = new Date(ev.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
-  if (metaEl) metaEl.textContent = dateStr + (ev.location ? ' · ' + ev.location : '');
-  if (ctaEl && ev.eventUrl) ctaEl.href = ev.eventUrl;
-
-  box.hidden = false;
-
-  var api = createPicksApi(ev.key, { format: ev.format });
-  api.load(function(data) {
-    var pickers = (data && data.pickers) || [];
-    var results = (data && data.results) || {};
-    if (!pickers.length || !Object.keys(results).length) {
-      if (metaEl) metaEl.textContent = dateStr + (ev.location ? ' · ' + ev.location : '') + ' · No scored picks yet';
-      return;
-    }
-    var scored = pickers.map(function(p) {
-      var picks = p.picks || {};
-      var score = 0, total = 0;
-      Object.keys(results).forEach(function(mid) {
-        if (results[mid]) { total++; if (picks[mid] === results[mid]) score++; }
-      });
-      return { name: p.name, score: score, total: total };
-    });
-    scored.sort(function(a, b) { return b.score - a.score; });
-    var top = scored[0];
-    if (top && top.total > 0) {
-      if (winnerPill) winnerPill.hidden = false;
-      if (winnerName) winnerName.textContent = top.name;
-      if (winnerStats) winnerStats.textContent = top.score + ' / ' + top.total + ' correct';
-    }
-  });
-})();
-</script>
+<script src="assets/site.js" defer></script>
 </body>
 </html>

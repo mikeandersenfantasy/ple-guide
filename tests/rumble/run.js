@@ -1,32 +1,11 @@
-// Tests: Wikipedia parser (from Code.gs) and the scoring module.
-const fs = require('fs'), vm = require('vm'), path = require('path'), assert = require('assert');
-const S = require('../../js/rumble-scoring.js');
-const ctx = { PropertiesService: { getScriptProperties: () => ({ getProperty: () => '' }) }, console };
-vm.createContext(ctx);
-vm.runInContext(fs.readFileSync(path.join(__dirname, '../../apps-script/Code.gs'), 'utf8'), ctx);
-const parsed = ctx.parseRumbleWikitext(fs.readFileSync(path.join(__dirname, 'wiki-fixture.txt'), 'utf8'));
+// Tests: the scoring module, fed by a results file from the Python puller.
+const fs = require('fs'), path = require('path'), assert = require('assert');
+const S = require('../../assets/rumble-scoring.js');
+const pull = JSON.parse(fs.readFileSync(path.join(__dirname, 'results-2026.json'), 'utf8'));
 let n = 0; const ok = (c, m) => { assert.ok(c, m); n++; };
 
-// ---- parser, against the real 2026 men's table ----
-ok(parsed.mens.length === 30, 'men: 30 rows, got ' + parsed.mens.length);
-ok(parsed.womens.length === 3, 'women fixture: 3 rows');
-ok(parsed.mens[0].name === 'Oba Femi' && parsed.mens[0].seconds === 2344 && parsed.mens[0].elims === 5, 'row 1');
-ok(parsed.mens[11].name === 'El Grande Americano' && parsed.mens[11].by[0] === '"The Original" El Grande Americano', 'triple pipe row: ' + JSON.stringify(parsed.mens[11]));
-ok(parsed.mens[17].name === 'La Parka' && parsed.mens[17].order === 12, 'multi line row: ' + JSON.stringify(parsed.mens[17]));
-ok(parsed.mens[10].by[0] === 'Drew McIntyre', 'efn stripped: ' + parsed.mens[10].by);
-ok(parsed.mens[21].by.length === 2 && parsed.mens[21].by[1] === 'LA Knight', 'two eliminators');
-ok(parsed.mens[25].winner && parsed.mens[25].name === 'Roman Reigns' && parsed.mens[25].order === null, 'winner row');
-ok(parsed.mens[27].name === 'Penta', 'piped link name');
-ok(parsed.womens[2].winner && parsed.womens[2].name === 'Liv Morgan', 'women winner');
-
-// ---- wiki rows -> results -> derived answers ----
-function toMatch(rows) {
-  const out = rows.filter(r => !r.winner).sort((a, b) => a.order - b.order).map(r => ({ n: r.name, by: r.by, t: r.seconds }));
-  const times = {}, elimCounts = {};
-  rows.forEach(r => { times[r.name] = r.seconds; elimCounts[r.name] = r.elims; });
-  return { order: rows.map(r => r.name), out, times, elimCounts, minutes: 60 };
-}
-const men = toMatch(parsed.mens);
+// ---- pulled results -> derived answers ----
+const men = Object.assign(S.fromPull(pull.mens), { minutes: 60 });
 const d = S.derive(men);
 ok(d.complete && d.winner === 'Roman Reigns', 'winner ' + d.winner);
 ok(d.runnerup === 'Gunther', 'runner up ' + d.runnerup);
@@ -63,7 +42,6 @@ const rows = S.rank([{ name: 'A', picks: { mens: picks } }, { name: 'B', picks: 
 ok(rows[0].name === 'B' && rows[1].name === 'A' && rows[2].name === 'C' && rows[0].place === 1 && rows[1].place === 2, 'tiebreak on match length: ' + rows.map(r => r.name + r.place));
 
 // ---- results file from the Python puller ----
-const pull = JSON.parse(fs.readFileSync(path.join(__dirname, 'results-2026.json'), 'utf8'));
 const dm = S.derive(S.fromPull(pull.mens)), dw = S.derive(S.fromPull(pull.womens));
 ok(dm.complete && dm.winner === 'Roman Reigns' && dm.runnerup === 'Gunther' && dm.firstout === 'Bron Breakker', 'pulled men: ' + dm.winner + ', ' + dm.runnerup + ', ' + dm.firstout);
 ok(dm.final4.join() === 'Roman Reigns,Gunther,Randy Orton,Logan Paul' && dm.elims.length === 2 && dm.longest[0] === "Je'Von Evans" && dm.shortest[0] === 'Bron Breakker', 'pulled men bonus answers');

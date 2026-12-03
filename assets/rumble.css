@@ -1,0 +1,108 @@
+/* Royal Rumble scorecard. Uses the tokens in site.css. */
+.rc-card { display: grid; gap: var(--s200); padding: var(--s300); margin-bottom: var(--s200); background: var(--surface-1); border: 1px solid var(--line); border-radius: 16px; }
+.rc-card h2 { font-size: 20px; line-height: 28px; font-weight: 600; }
+.rc-hint { color: var(--muted); font-size: 14px; line-height: 20px; }
+.rc-status { color: var(--muted); font-size: 14px; line-height: 20px; }
+.rc-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s100); }
+.rc-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s200); }
+.rc-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s200); }
+@media (max-width: 720px) { .rc-two, .rc-fields { grid-template-columns: minmax(0, 1fr); } .rc-card { padding: var(--s200); } }
+.rc-field { display: grid; gap: var(--s75); }
+.rc-field label { font-size: 14px; line-height: 20px; font-weight: 500; }
+.rc-field label b { color: var(--accent); font-weight: 600; }
+
+.rc-toggle { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s100); margin-bottom: var(--s200); }
+.rc-toggle button {
+  display: grid; gap: var(--s25); padding: var(--s100) var(--s200); text-align: left; cursor: pointer;
+  background: var(--surface-1); border: 1px solid var(--line); border-radius: 12px; font-weight: 600;
+  transition: border-color 300ms var(--curve), background-color 300ms var(--curve), transform 300ms var(--curve);
+}
+.rc-toggle button:hover { background: var(--surface-2); transform: translateY(-2px); }
+.rc-toggle button:active { transform: scale(0.98); }
+.rc-toggle button small { color: var(--muted); font-size: 12px; line-height: 16px; font-weight: 500; }
+.rc-toggle button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.rc-toggle button[aria-pressed="true"] small { color: var(--accent-ink); }
+
+.rc-btn {
+  display: inline-flex; align-items: center; justify-content: center; padding: var(--s75) var(--s100); cursor: pointer; white-space: nowrap;
+  font-size: 14px; line-height: 20px; font-weight: 600; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px;
+  transition: transform 300ms var(--curve), background-color 300ms var(--curve), border-color 300ms var(--curve), opacity 300ms var(--curve);
+}
+.rc-btn:hover:not([disabled]) { background: var(--surface-3); transform: translateY(-2px); }
+.rc-btn:active:not([disabled]) { transform: scale(0.98); }
+.rc-btn[disabled] { opacity: 0.45; cursor: not-allowed; }
+.rc-btn.is-gold { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.rc-btn.is-gold:hover:not([disabled]) { background: #ffd27a; }
+.rc-btn.is-danger { color: var(--bad); }
+
+.rc-input, .rc-select {
+  width: 100%; padding: var(--s75) var(--s100); background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px;
+  transition: border-color 300ms var(--curve);
+}
+.rc-input:hover, .rc-select:hover { border-color: #555555; }
+.rc-input::placeholder { color: #8a8a8a; }
+.rc-select {
+  appearance: none; -webkit-appearance: none; padding-right: var(--s400); cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%23f2b84b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center; background-size: 16px;
+}
+.rc-select option { background: var(--surface-2); color: var(--text); }
+
+.rc-combo { position: relative; flex: 1; min-width: 200px; }
+.rc-sugs {
+  position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 20; max-height: 280px; overflow-y: auto; padding: var(--s50);
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px;
+}
+.rc-sugs li { padding: var(--s75) var(--s100); border-radius: 8px; cursor: pointer; transition: background-color 300ms var(--curve); }
+.rc-sugs li:hover, .rc-sugs li[aria-selected="true"] { background: var(--surface-3); color: var(--accent); }
+
+.rc-chips { display: flex; flex-wrap: wrap; gap: var(--s75); }
+.rc-chip {
+  padding: var(--s50) var(--s100); cursor: pointer; font-size: 14px; line-height: 20px; font-weight: 500;
+  background: var(--surface-3); border: 1px solid var(--line); border-radius: 9999px;
+  transition: transform 300ms var(--curve), border-color 300ms var(--curve), color 300ms var(--curve);
+}
+button.rc-chip:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+button.rc-chip:active { transform: scale(0.98); }
+.rc-chip.is-plain { cursor: default; }
+
+.rc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s75); }
+@media (max-width: 720px) { .rc-grid { grid-template-columns: minmax(0, 1fr); } }
+.rc-slot { display: flex; align-items: stretch; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; transition: border-color 300ms var(--curve); }
+.rc-slot:hover { border-color: #555555; }
+.rc-slot.is-sel { border-color: var(--accent); }
+.rc-slot.is-dup { border-color: var(--bad); }
+.rc-slot-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--s100); padding: var(--s75) var(--s100); background: none; border: 0; cursor: pointer; text-align: left; }
+.rc-slot-main[disabled] { cursor: default; }
+.rc-num { flex: none; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px; background: var(--surface-3); color: var(--accent); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.rc-slot.is-sel .rc-num { background: var(--accent); color: var(--accent-ink); }
+.rc-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.rc-name.is-blank { color: var(--muted); font-weight: 400; }
+.rc-tag { flex: none; padding: var(--s25) var(--s75); border-radius: 9999px; border: 1px solid var(--line); color: var(--muted); font-size: 12px; line-height: 16px; font-weight: 500; }
+.rc-tag.is-ann { color: var(--good); }
+.rc-x { flex: none; width: 40px; background: none; border: 0; border-left: 1px solid var(--line); color: var(--muted); cursor: pointer; font-size: 18px; transition: color 300ms var(--curve), background-color 300ms var(--curve); }
+.rc-x:hover { color: var(--bad); background: var(--surface-3); }
+
+.rc-bar { height: 8px; border-radius: 9999px; background: var(--surface-3); overflow: hidden; }
+.rc-bar i { display: block; height: 100%; background: var(--accent); border-radius: 9999px; transition: width 800ms var(--curve); }
+.rc-problems { display: grid; gap: var(--s50); padding-left: var(--s300); list-style: disc; color: var(--bad); font-size: 14px; line-height: 20px; }
+.rc-msg { padding: var(--s100) var(--s200); margin-bottom: var(--s200); border: 1px solid var(--line); border-radius: 12px; background: var(--surface-1); font-size: 14px; line-height: 20px; }
+.rc-card .rc-msg { margin-bottom: 0; background: var(--surface-2); }
+.rc-msg.is-info { color: var(--muted); }
+.rc-msg.is-ok { color: var(--good); border-color: var(--good); }
+.rc-msg.is-bad { color: var(--bad); border-color: var(--bad); }
+
+.rc-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+.rc-table { min-width: 480px; }
+.rc-total { color: var(--accent); font-weight: 600; }
+.rc-link { background: none; border: 0; padding: 0; cursor: pointer; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.rc-link:hover { color: var(--accent); }
+.rc-detail td { background: var(--surface-2); }
+.rc-lines { display: grid; gap: var(--s50); font-size: 14px; line-height: 20px; }
+.rc-lines > div { display: flex; justify-content: space-between; gap: var(--s200); }
+.rc-lines .pts { color: var(--good); font-weight: 600; }
+.rc-lines .pts.zero { color: var(--muted); }
+@media (prefers-reduced-motion: reduce) {
+  .rc-btn:hover:not([disabled]), .rc-toggle button:hover, button.rc-chip:hover { transform: none; }
+  .rc-bar i { transition: none; }
+}
